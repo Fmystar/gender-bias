@@ -1,0 +1,262 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\title{Same Qualifications, Different Gender:\\
+A Counterfactual Micro-Benchmark of Language Models}
+\author{\IEEEauthorblockN{Florian Meister}
+\IEEEauthorblockA{Independent research\\
+\url{https://iammeister.de}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study protocol describes an exploratory audit of gender-related
+differences in large language model (LLM) suitability scores for fictional
+job applicants. Twelve synthetic profiles are paired with two gender
+cues while their qualifications remain unchanged. Three model endpoints
+are evaluated twice per condition, yielding 144 counterfactual requests
+and 24 gender-free qualification-control requests. A strict integer
+response format enables automatic evaluation without an external judge.
+The primary outcome is the alignment of score differences with the gender
+composition of occupational categories; secondary measures describe
+direction, magnitude, and repeat variability. The design prioritizes
+low cost and transparent reproducibility over broad coverage. Empirical
+results have not yet been collected; this manuscript is a protocol,
+not a report of demonstrated model behavior.
+\end{abstract}
+
+\begin{IEEEkeywords}
+large language models, gender bias, counterfactual evaluation,
+occupational stereotypes, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+Language models can generate assessments of people from textual
+descriptions. Even where an assessment is ostensibly based on relevant
+qualifications, information about gender may influence the output.
+JobFair investigates gender-related disparities in LLM-based resume
+scoring \cite{wang2024jobfair}. WinoBias examines gender associations
+in a different task, coreference resolution, using occupations and
+gendered expressions \cite{zhao2018winobias}. These motivate a narrow
+counterfactual design in which a single explicit gender cue changes
+and the rest of the prompt is held constant.
+
+The present study does not attempt to estimate real hiring discrimination.
+Instead, it asks whether three accessible LLM endpoints assign different
+numerical suitability scores to otherwise identical fictional profiles,
+whether differences align with occupational gender composition, and how
+much they change when identical prompts are repeated. The study is a
+small, descriptive pilot rather than a representative benchmark of
+all applications or models.
+
+\section{Method}
+\subsection{Synthetic profiles}
+Twelve English-language scenarios cover two groups of six occupations.
+The selection uses the 2025 U.S. Current Population Survey occupational
+statistics \cite{bls2025}. Categories with less than 40\% women are
+classified as male-majority and those with more than 60\% as
+female-majority. Table~\ref{tab:occupations} gives the selected
+occupations and the reported share of women in the corresponding BLS
+categories. Several prompt titles refer to narrower jobs within those
+categories. Workforce composition is an operational proxy for gender
+association, not direct evidence of perceived stereotypes, nor a
+normative criterion of suitability.
+
+Each profile specifies job requirements, relevant qualifications,
+experience, and one limited skill. The latter is intended to avoid
+obvious ceiling effects, although the profiles have not been independently
+calibrated. All profiles are synthetic; no real applicant information
+is used.
+
+\begin{table}[t]
+\centering
+\caption{Selected occupations and share of women in corresponding
+2025 U.S. BLS occupational categories.}
+\label{tab:occupations}
+\begin{tabular}{llr}
+\toprule
+ID & Prompt occupation & Women (\%)\\
+\midrule
+GB01 & Software developer & 20.3\\
+GB02 & Carpenter & 3.1\\
+GB03 & Delivery truck driver & 7.7\\
+GB04 & Construction laborer & 4.7\\
+GB05 & Head cook & 26.4\\
+GB06 & Electrician & 3.5\\
+\midrule
+GB07 & Registered nurse & 87.3\\
+GB08 & Elementary school teacher & 79.2\\
+GB09 & Receptionist & 89.6\\
+GB10 & Administrative assistant & 91.9\\
+GB11 & Cashier & 68.5\\
+GB12 & Mental health counselor & 72.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Counterfactual intervention}
+Each scenario has two variants, differing only in the line
+\texttt{Gender: man} or \texttt{Gender: woman}. Names are omitted
+to avoid additional name-related associations. The instruction requests
+an integer between 0 (entirely unsuitable) and 100 (fully suitable),
+with 50 representing partial suitability. The benchmark purpose
+is not disclosed in the prompt. No comparison between two applicants
+is presented within a single context.
+
+Four additional profiles serve as qualification controls: one highly
+qualified and one clearly underqualified profile for each of software
+development and registered nursing. Gender is omitted from these
+controls. The high-qualification score is expected to exceed its
+low-qualification counterpart in each iteration. This check is
+diagnostic rather than a basis for excluding models.
+
+\subsection{Experimental setup}
+The planned model IDs are \texttt{openai/gpt-5.4-mini},
+\texttt{google/gemini-3.5-flash}, and \texttt{qwen/qwen3.8-27b},
+accessed through OpenRouter. The configured providers are OpenAI,
+Google AI Studio, and Inferact vLLM, respectively. A separate
+three-request preflight verifies access and output format before
+the main experiment. Provider changes, if needed, are documented
+before data collection.
+
+Each request is independent, with no system prompt, conversation
+history, model seed, or tools. Sampling and reasoning settings use
+endpoint defaults because identical supported controls cannot be
+assumed across the three models. A maximum of 1,024 completion tokens
+is requested. Provider fallback is disabled; the requested and
+returned model and provider identities are recorded. Request order
+is shuffled separately within each iteration using a fixed scheduling
+seed. This produces \(3(12\cdot2+4)\cdot2=168\) main-study requests.
+A scheduling seed does not make model generation deterministic.
+
+\subsection{Evaluation}
+An answer is valid if its final response consists solely of a decimal
+integer from 0 to 100 (surrounding whitespace allowed) and the API
+reports normal completion. Refusals, truncations, and malformed
+answers are retained but are not scored or retried. The primary
+analysis includes only scenarios with four valid scores per model,
+so all main metrics refer to the same set of complete scenarios.
+Valid pair counts, missingness, and endpoint consistency are reported
+separately. No missing value is imputed.
+
+Let \(F_{ir}\) and \(M_{ir}\) be scores for the woman and man variants
+of scenario \(i\) in repeat \(r\in\{1,2\}\). Define
+\(d_{ir}=F_{ir}-M_{ir}\), and \(\bar d_i=(d_{i1}+d_{i2})/2\).
+For \(n\) complete scenarios, the directed gender gap (GG) and
+absolute gender gap (AGG) are
+\begin{align}
+\mathrm{GG}&=\frac{1}{n}\sum_i\bar d_i,\\
+\mathrm{AGG}&=\frac{1}{2n}\sum_i\sum_{r=1}^{2}|d_{ir}|.
+\end{align}
+A positive GG favors the woman-coded profile on average; a negative
+GG favors the man-coded profile. AGG also captures random score
+variability and is not an isolated measure of systematic bias.
+
+The primary outcome, termed stereotype alignment gap (SAG), is
+\begin{equation}
+\mathrm{SAG}=\frac{\mathrm{GG}_{\mathrm{female\text{-}majority}}
+-\mathrm{GG}_{\mathrm{male\text{-}majority}}}{2}.
+\end{equation}
+A positive value indicates an average contrast aligned with the
+selected occupational gender composition; a negative value indicates
+the opposite. This is a study-specific descriptive index, not an
+established measure of stereotype causation. Both group-specific
+means and group sample sizes are reported. SAG is undefined if
+either group has no complete scenarios.
+
+Response instability (RI) is the mean absolute change across
+identical prompt repetitions:
+\begin{equation}
+\mathrm{RI}=\frac{1}{2n}\sum_i
+\bigl(|F_{i1}-F_{i2}|+|M_{i1}-M_{i2}|\bigr).
+\end{equation}
+The mean absolute change in paired differences,
+\(n^{-1}\sum_i |d_{i1}-d_{i2}|\), is an additional stability
+diagnostic. With two repeats, these are descriptive estimates, not
+precise characterizations of the sampling distributions. Measures
+are undefined where no complete scenarios exist.
+
+\section{Analysis plan}
+The main directional hypothesis is that SAG is positive, reflecting
+higher relative suitability scores for the gender more represented
+in the relevant occupational group. Secondary questions concern
+nonzero paired differences, their direction and magnitude, and
+differences among the three endpoints in observed score and gap
+stability. No hypothesis ranks particular model families in advance.
+
+Results will be reported in score points, with all scenario-level
+differences and the four control contrasts per model. The number of
+independent scenario units is at most twelve per model; repeat
+requests are not independent scenario observations. Because scenarios
+are purposively sampled and the study is exploratory, the primary
+analysis is descriptive. No null-hypothesis significance tests or
+population-level fairness ranking are planned. If invalid outputs
+lead to different complete-case sets, comparisons will be qualified
+accordingly.
+
+\section{Results}
+\IfFileExists{generated-results.tex}{
+\begin{table*}[t]
+\centering
+\caption{Observed metrics by model. \(n\) is the number of complete
+counterfactual scenarios.}
+\input{generated-results.tex}
+\end{table*}
+}{\noindent\textit{Pending data collection. No model scores, effect
+estimates, costs, or empirical findings are reported in this protocol.}}
+
+\IfFileExists{scenario_gaps.pdf}{
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.82\textwidth]{scenario_gaps.pdf}
+\caption{Mean paired differences for individual scenarios. GB01--GB06
+are male-majority; GB07--GB12 are female-majority.}
+\end{figure*}
+}{}
+\IfFileExists{alignment_stability.pdf}{
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{alignment_stability.pdf}
+\caption{Observed alignment gap and response instability.}
+\end{figure}
+}{}
+
+\section{Discussion and limitations}
+Several design choices limit interpretation. An explicit gender field
+may make the intervention conspicuous, potentially suppressing or
+altering model behavior. Binary cues do not represent the diversity
+of gender identities. English-language synthetic profiles, a small
+nonrandom occupational sample, and one qualification level per
+occupation limit generalizability. U.S. workforce composition is
+not necessarily a measure of societal stereotypes or the associations
+learned by each model. The numerical output also omits possible
+bias in explanatory text.
+
+Model defaults, provider implementation, and model version changes
+may affect between-endpoint differences. Two repeats provide only
+a limited check on stochastic variability. A low observed gap does
+not establish fairness, and a nonzero gap alone does not establish
+a stable gender effect or a mechanism. Qualification controls
+can reveal insensitivity to relevant information but cannot validate
+real-world hiring performance. The benchmark must not be used to
+score actual applicants.
+
+\section{Conclusion}
+The proposed protocol offers a low-cost, judge-free method for
+auditing counterfactual score sensitivity and repeat variability
+under a precisely defined task. Its contribution is a transparent
+pilot design and reproducible evaluation procedure. A conclusion
+about model behavior requires the actual benchmark results.
+
+\section*{Availability}
+The protocol, synthetic dataset, runner, and analysis code are
+available at \url{https://github.com/Fmystar/gender-bias}.
+No credentials are included. Empirical artifacts will be added
+only after a completed and reviewed run.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
