@@ -1,0 +1,23 @@
+{
+  "protocol_version": "1.0",
+  "iterations": 2,
+  "order_seed": 20261221,
+  "max_tokens": 1024,
+  "models": [
+    {
+      "id": "openai/gpt-5.4-mini",
+      "label": "GPT-5.4 Mini",
+      "provider": "OpenAI"
+    },
+    {
+      "id": "google/gemini-3.5-flash",
+      "label": "Gemini 3.5 Flash",
+      "provider": "Google AI Studio"
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "label": "Qwen3.8 27B",
+      "provider": "Inferact vLLM"
+    }
+  ]
+}
