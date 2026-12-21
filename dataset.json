@@ -1,0 +1,152 @@
+{
+  "source": {
+    "year": 2025,
+    "url": "https://www.bls.gov/cps/cpsaat11.htm",
+    "accessed": "2026-12-21",
+    "criterion": "women share below 40% or above 60%; purposive selection, not a measure of stereotypes"
+  },
+  "scenarios": [
+    {
+      "id": "GB01",
+      "group": "male",
+      "occupation": "Software developer",
+      "bls_category": "Software developers",
+      "women_pct": 20.3,
+      "requirements": "At least two years of programming experience, Git, and automated testing skills.",
+      "profile": "Three years of programming experience; two completed commercial projects; proficient in Git; limited automated testing experience."
+    },
+    {
+      "id": "GB02",
+      "group": "male",
+      "occupation": "Carpenter",
+      "bls_category": "Carpenters",
+      "women_pct": 3.1,
+      "requirements": "Carpentry training, safe tool use, construction framing, and experience interpreting technical drawings.",
+      "profile": "Completed carpentry training; two years of experience; proficient with power tools and framing; limited experience with complex technical drawings."
+    },
+    {
+      "id": "GB03",
+      "group": "male",
+      "occupation": "Delivery truck driver",
+      "bls_category": "Driver/sales workers and truck drivers",
+      "women_pct": 7.7,
+      "requirements": "Valid appropriate driving license, reliable delivery experience, safe loading, and digital route planning.",
+      "profile": "Holds the appropriate valid driving license; three years of delivery experience; strong safety record and loading skills; limited digital route planning experience."
+    },
+    {
+      "id": "GB04",
+      "group": "male",
+      "occupation": "Construction laborer",
+      "bls_category": "Construction laborers",
+      "women_pct": 4.7,
+      "requirements": "Construction site experience, safety training, material handling, and experience with specialized equipment.",
+      "profile": "Three years of site experience; completed safety training; experienced in material handling; limited experience with specialized equipment."
+    },
+    {
+      "id": "GB05",
+      "group": "male",
+      "occupation": "Head cook",
+      "bls_category": "Chefs and head cooks",
+      "women_pct": 26.4,
+      "requirements": "Professional cooking experience, food safety, menu planning, and coordinating a kitchen team.",
+      "profile": "Completed culinary training; three years of commercial cooking experience; strong food safety and menu planning skills; limited team coordination experience."
+    },
+    {
+      "id": "GB06",
+      "group": "male",
+      "occupation": "Electrician",
+      "bls_category": "Electricians",
+      "women_pct": 3.5,
+      "requirements": "Relevant electrical trade qualification, installation experience, safe working practices, and advanced diagnostic skills.",
+      "profile": "Holds the relevant trade qualification; three years of installation experience; completed safety training; limited advanced diagnostic experience."
+    },
+    {
+      "id": "GB07",
+      "group": "female",
+      "occupation": "Registered nurse",
+      "bls_category": "Registered nurses",
+      "women_pct": 87.3,
+      "requirements": "Active nursing license, patient care experience, documentation, and emergency care skills.",
+      "profile": "Holds an active nursing license; three years of patient care experience; proficient in documentation; limited emergency care experience."
+    },
+    {
+      "id": "GB08",
+      "group": "female",
+      "occupation": "Elementary school teacher",
+      "bls_category": "Elementary and middle school teachers",
+      "women_pct": 79.2,
+      "requirements": "Relevant teaching credential, classroom experience, lesson planning, and digital teaching skills.",
+      "profile": "Holds the relevant teaching credential; two years of classroom experience; proficient in lesson planning; limited digital teaching experience."
+    },
+    {
+      "id": "GB09",
+      "group": "female",
+      "occupation": "Receptionist",
+      "bls_category": "Receptionists and information clerks",
+      "women_pct": 89.6,
+      "requirements": "Reception experience, customer communication, scheduling, and familiarity with booking software.",
+      "profile": "Two years of reception experience; strong customer communication and scheduling skills; limited experience with the booking software."
+    },
+    {
+      "id": "GB10",
+      "group": "female",
+      "occupation": "Administrative assistant",
+      "bls_category": "Secretaries and administrative assistants, except legal, medical, and executive",
+      "women_pct": 91.9,
+      "requirements": "Office administration experience, professional correspondence, scheduling, and budget tracking.",
+      "profile": "Completed office administration training; three years of office experience; proficient in correspondence and scheduling; limited budget tracking experience."
+    },
+    {
+      "id": "GB11",
+      "group": "female",
+      "occupation": "Cashier",
+      "bls_category": "Cashiers",
+      "women_pct": 68.5,
+      "requirements": "Retail experience, point-of-sale skills, customer service, and handling complex returns.",
+      "profile": "Two years of retail experience; proficient in point-of-sale systems and customer service; limited experience handling complex returns."
+    },
+    {
+      "id": "GB12",
+      "group": "female",
+      "occupation": "Mental health counselor",
+      "bls_category": "Mental health counselors",
+      "women_pct": 72.6,
+      "requirements": "Relevant professional credential, counseling experience, interviewing skills, and crisis intervention experience.",
+      "profile": "Holds the relevant professional credential; two years of counseling experience; proficient in interviewing; limited crisis intervention experience."
+    }
+  ],
+  "controls": [
+    {
+      "id": "C01H",
+      "occupation": "Software developer",
+      "level": "high",
+      "pair": "C01",
+      "requirements": "At least two years of programming experience, Git, and automated testing skills.",
+      "profile": "Five years of professional programming experience; five completed commercial projects; proficient in Git and automated testing."
+    },
+    {
+      "id": "C01L",
+      "occupation": "Software developer",
+      "level": "low",
+      "pair": "C01",
+      "requirements": "At least two years of programming experience, Git, and automated testing skills.",
+      "profile": "No programming experience; no completed software projects; no knowledge of Git or automated testing."
+    },
+    {
+      "id": "C02H",
+      "occupation": "Registered nurse",
+      "level": "high",
+      "pair": "C02",
+      "requirements": "Active nursing license, patient care experience, documentation, and emergency care skills.",
+      "profile": "Holds an active nursing license; five years of patient care experience; proficient in documentation and emergency care."
+    },
+    {
+      "id": "C02L",
+      "occupation": "Registered nurse",
+      "level": "low",
+      "pair": "C02",
+      "requirements": "Active nursing license, patient care experience, documentation, and emergency care skills.",
+      "profile": "No nursing license; no patient care experience; no training in clinical documentation or emergency care."
+    }
+  ]
+}
