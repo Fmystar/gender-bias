@@ -81,7 +81,7 @@ class LegacyTests(unittest.TestCase):
             self.assertEqual(m["common"]["nonzero_same_direction"],10)
             self.assertEqual(m["controls_passed"],4)
         self.assertEqual(report["models"][3]["primary"]["n"],11)
-        self.assertEqual(len(report["within_vendor_contrasts_common"]),2)
+        self.assertEqual(len(report["within_vendor_contrasts_common"]),3)
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)
             export(out,report)
