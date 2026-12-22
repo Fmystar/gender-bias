@@ -2,7 +2,7 @@
 
 A counterfactual audit of gender cues in language model scoring. Florian Meister, 22 December 2026.
 
-The three-page English research note is in `main.tex`. The paper uses an A4 two-column MEISTER publication layout with Charter body text, numerical IEEE references and a vector logo. `assets/meister-logo-horizontal.pdf` is a vector conversion of the supplied SVG in the publication ink color (#191a1c).
+The three-page English research note is in `main.tex`. The paper uses an A4 two-column MEISTER publication layout with Charter body text, numerical IEEE references and a vector logo. The shared `meister-style.tex` specifies a pure white page, monochrome typography, color only in figures, a single author website link and the MEISTER lockup on every page. The second paper in `../paper-02/` reuses it. `assets/meister-logo-horizontal.pdf` is a vector conversion of the supplied SVG in the publication ink color (#191a1c).
 
 ## Build
 
