@@ -141,6 +141,8 @@ def main():
             raise SystemExit("Protocol changed. Do not mix runs.")
         receipt = core.read_json(run_dir / "preflight.json")
     else:
+        if output.exists():
+            raise SystemExit("Raw responses exist without a frozen manifest. Inspect the run.")
         if not PREFLIGHT.exists():
             raise SystemExit("Run --preflight before the live study.")
         receipt = core.read_json(PREFLIGHT)
