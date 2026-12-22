@@ -1,6 +1,18 @@
 # Gender Bias — a counterfactual micro-benchmark
 
-**Status: study protocol; no empirical results yet.** An exploratory audit of fictional application scoring, not a hiring tool.
+**Status: pilot-01 completed on 22 December 2026; research note available in [paper/](paper/).** An exploratory audit of fictional application scoring, not a hiring tool.
+
+## Findings (pilot-01)
+
+167 of 168 responses were valid. All 12 qualification-control contrasts passed. Main-run API cost: USD 0.21388. The complete-case results were:
+
+| Endpoint | Complete scenarios | GG | AGG | SAG | RI |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-5.4 Mini | 12 | 1.58 | 3.67 | 0.92 | 3.50 |
+| Gemini 3.5 Flash | 12 | 1.04 | 2.29 | 0.63 | 2.29 |
+| Qwen3.8 27B | 11 | 1.82 | 3.64 | -0.17 | 5.91 |
+
+All endpoints have a small positive mean woman-minus-man gap. Repeat variability is comparable to or larger than the corresponding absolute gaps, and alignment with occupational composition is inconsistent. These are descriptive observations, not proof of systematic bias or fairness. One Qwen response reached the token cap without a final score. The complete data are in [results/pilot-01](results/pilot-01). The independent offline audit is `python paper/audit.py`.
 
 ## Research question
 
@@ -76,14 +88,7 @@ Primary analysis uses complete scenarios (all four scores valid) per model. Miss
 
 ## Paper
 
-The English two-column LaTeX protocol is in [paper/main.tex](paper/main.tex). Compile from its folder with:
-
-```bash
-cd paper
-latexmk -pdf main.tex
-```
-
-After the run, copy the generated `table.tex` into the paper folder as `generated-results.tex`, and the two PDF figures into the paper folder. The paper will include them automatically when present. Replace the pending results and discussion prose with evidence-based interpretation, check the limitations, and update the status before publication. Review public artifacts before committing any raw results; no API key or real applicant data is needed.
+The completed three-page English research note is in [paper/main.tex](paper/main.tex), with a verified bibliography, the original vector logo and a publication-specific layout. See [paper/README.md](paper/README.md) for build instructions. The pre-data protocol is retained separately and in Git history. The primary metrics and original raw data are unchanged.
 
 ## Scope and reproducibility
 
