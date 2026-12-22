@@ -17,7 +17,7 @@ Preflight is mandatory, paid (three unrelated calibration requests), and stored 
 
 ## Model configuration
 
-The selected model IDs and release dates are documented in [config.legacy.json](../config.legacy.json). Routing requests use OpenAI, Google AI Studio and Anthropic respectively. Listed on OpenRouter on 22 December 2026; actual key access is not verified until preflight. The aliases are not archival snapshots of historical weights. The code checks that the returned model ID and provider name match the request. If the API reports a different canonical ID, review it rather than bypassing that check.
+The selected model IDs and release dates are documented in [config.legacy.json](../config.legacy.json). Routing requests use OpenAI, Google AI Studio and DeepInfra respectively. Listed on OpenRouter on 22 December 2026; actual key access is not verified until preflight. The aliases are not archival snapshots of historical weights. The code checks that the returned model ID and provider name match the request. If the API reports a different canonical ID, review it rather than bypassing that check.
 
 ## Analysis
 
@@ -27,7 +27,7 @@ The selected model IDs and release dates are documented in [config.legacy.json](
 - `comparison-primary.tex`, `comparison-common.tex`: LaTeX result tables.
 - `cohort-comparison.pdf`: white-background vector figure with purple and teal data marks.
 
-The common-case analysis uses the intersection across all six endpoints, not a fixed 11-scenario assumption. Qwen's missing GB01 result is retained. The first paper's original results are not overwritten. Newer-minus-older contrasts are defined only for the OpenAI and Google pairs. The analysis is descriptive and cannot identify a causal effect of model age.
+The common-case analysis uses the intersection across all six endpoints, not a fixed 11-scenario assumption. Qwen's missing GB01 result is retained. The first paper's original results are not overwritten. Newer-minus-older contrasts are defined for the OpenAI, Google and Qwen pairs. The analysis is descriptive and cannot identify a causal effect of model age. Before new data collection, Claude Haiku 4.5 was replaced by Qwen2.5 72B Instruct to represent all three developers in both cohorts. The Qwen endpoints differ in parameter count (72B versus 27B), serving provider, and inference configuration.
 
 Review all outputs before publishing. To publish only the second run, use `git add -f results/legacy-01/`, inspect `git status` and the staged files, then commit and push. Never stage `.env`. No new API calls are required for comparison.
 
