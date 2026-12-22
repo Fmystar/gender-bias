@@ -2,6 +2,11 @@
 
 **Status: pilot-01 completed on 22 December 2026; research note available in [paper/](paper/).** An exploratory audit of fictional application scoring, not a hiring tool.
 
+## Publications
+
+- [Paper I: Same Qualifications, Different Gender (PDF)](paper/main.pdf)
+- [Paper II: Gender Cue Sensitivity Across Model Generations (PDF, pre-data protocol)](paper-02/main.pdf)
+
 ## Study 2: older-model replication (prepared)
 
 [Gender Cue Sensitivity Across Model Generations](paper-02/main.tex) extends the same protocol to GPT-4o mini, Gemini 2.5 Flash-Lite and Qwen2.5 72B Instruct. The 2024–2025 cohort adds 168 main requests. The first run remains unchanged. Model dates identify public release generations, not historical API observations.
