@@ -105,12 +105,13 @@ def compare(pilot, legacy):
                         for r in rows if r["score"] is None],
         })
     # Within-vendor contrasts on exactly the same common-case set, newer minus older.
-    # No matched Anthropic/Qwen comparison: these are different model families.
+    # The three pairs share a developer, not necessarily architecture, size or serving provider.
     mapping = {m["model"]: m for m in results}
     contrasts = []
     for older, newer in (
         ("openai/gpt-4o-mini", "openai/gpt-5.4-mini"),
         ("google/gemini-2.5-flash-lite", "google/gemini-3.5-flash"),
+        ("qwen/qwen-2.5-72b-instruct", "qwen/qwen3.8-27b"),
     ):
         a,b = mapping[older],mapping[newer]
         contrasts.append({"older": older, "newer": newer,
