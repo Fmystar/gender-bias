@@ -20,7 +20,7 @@ BASELINE = ROOT / "results" / "pilot-01" / "manifest.json"
 MODEL_IDS = (
     "openai/gpt-4o-mini",
     "google/gemini-2.5-flash-lite",
-    "anthropic/claude-haiku-4.5",
+    "qwen/qwen-2.5-72b-instruct",
 )
 PREFLIGHT = ROOT / "results" / "legacy-preflight.json"
 
