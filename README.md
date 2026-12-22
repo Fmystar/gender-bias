@@ -2,6 +2,23 @@
 
 **Status: pilot-01 completed on 22 December 2026; research note available in [paper/](paper/).** An exploratory audit of fictional application scoring, not a hiring tool.
 
+## Study 2: older-model replication (prepared)
+
+[Gender Cue Sensitivity Across Model Generations](paper-02/main.tex) extends the same protocol to GPT-4o mini, Gemini 2.5 Flash-Lite and Claude Haiku 4.5. The 2024–2025 cohort adds 168 main requests. The first run remains unchanged. Model dates identify public release generations, not historical API observations.
+
+Use the existing environment and local `.env`:
+
+```bash
+python legacy.py --dry-run
+python -m unittest -v
+python legacy.py --preflight
+python legacy.py --live --run-id legacy-01
+python evaluate.py --run-id legacy-01
+python compare.py --run-id legacy-01
+```
+
+See [paper-02/README.md](paper-02/README.md) for the frozen replication protocol, separate results, and publication workflow. No older-cohort results have been collected yet. The paper compares all six endpoints on endpoint-specific and shared complete cases. It does not interpret release age as a causal variable.
+
 ## Findings (pilot-01)
 
 167 of 168 responses were valid. All 12 qualification-control contrasts passed. Main-run API cost: USD 0.21388. The complete-case results were:
