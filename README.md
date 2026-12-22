@@ -4,7 +4,7 @@
 
 ## Study 2: older-model replication (prepared)
 
-[Gender Cue Sensitivity Across Model Generations](paper-02/main.tex) extends the same protocol to GPT-4o mini, Gemini 2.5 Flash-Lite and Claude Haiku 4.5. The 2024–2025 cohort adds 168 main requests. The first run remains unchanged. Model dates identify public release generations, not historical API observations.
+[Gender Cue Sensitivity Across Model Generations](paper-02/main.tex) extends the same protocol to GPT-4o mini, Gemini 2.5 Flash-Lite and Qwen2.5 72B Instruct. The 2024–2025 cohort adds 168 main requests. The first run remains unchanged. Model dates identify public release generations, not historical API observations.
 
 Use the existing environment and local `.env`:
 
