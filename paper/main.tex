@@ -1,40 +1,8 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
-\usepackage[margin=18mm,top=20mm,bottom=18mm,headheight=14pt,headsep=6mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{charter,helvet,microtype,amsmath,booktabs,array,graphicx}
-\usepackage[table]{xcolor}
-\usepackage{tikz,caption,float,fancyhdr,titlesec,hyperref,url}
-\usetikzlibrary{svg.path}
-\definecolor{paper}{HTML}{F7F6F2}
-\definecolor{surface}{HTML}{FFFEFA}
-\definecolor{ink}{HTML}{191A1C}
-\definecolor{graphite}{HTML}{414447}
-\definecolor{muted}{HTML}{64666A}
-\definecolor{line}{HTML}{D6D5CF}
-\definecolor{accent}{HTML}{8566B0}
-\definecolor{accenttext}{HTML}{684493}
-\hypersetup{colorlinks=true,linkcolor=accenttext,citecolor=accenttext,urlcolor=accenttext,pdftitle={Same Qualifications, Different Gender},pdfauthor={Florian Meister},pdfsubject={Exploratory counterfactual audit of language model scoring}}
-\pagecolor{paper}\color{ink}
-\setlength{\columnsep}{7mm}
-\setlength{\textfloatsep}{10pt}
-\linespread{.98}
-\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
-\setlength{\emergencystretch}{2em}
-\raggedbottom
-\titleformat{\section}{\sffamily\large\bfseries\color{accenttext}}{\thesection}{.65em}{}
-\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{ink}}{\thesubsection}{.6em}{}
-\titlespacing*{\section}{0pt}{9pt}{3pt}
-\titlespacing*{\subsection}{0pt}{6pt}{2pt}
-\captionsetup{font=small,labelfont={bf,sf},textfont=normalfont,justification=raggedright,singlelinecheck=false,skip=5pt}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\footnotesize\color{muted} MEISTER / RESEARCH}
-\fancyhead[R]{\sffamily\footnotesize\color{muted} GENDER BIAS / 2026}
-\renewcommand{\headrulewidth}{0.4pt}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}\href{https://iammeister.de}{iammeister.de}}
-\fancyfoot[R]{\sffamily\footnotesize\color{graphite}\thepage}
-\newcommand{\smallcap}[1]{{\sffamily\footnotesize\bfseries\color{accenttext}#1}}
-\newcommand{\logohorizontal}{\includegraphics[width=33mm]{assets/meister-logo-horizontal.pdf}}
+\newcommand{\meisterlogopath}{assets/meister-logo-horizontal.pdf}
+\newcommand{\meisterrunningtitle}{GENDER CUES / 2026}
+\input{meister-style.tex}
+\hypersetup{pdftitle={Same Qualifications, Different Gender},pdfauthor={Florian Meister},pdfsubject={Exploratory counterfactual audit of language model scoring}}
 \newcommand{\figpanel}[3]{\begin{scope}[shift={(#1,0)}]
 \node[font=\sffamily\bfseries\small,anchor=south] at (0,.58) {#2};
 \foreach \x in {-10,-5,0,5,10}{\draw[line,line width=.35pt] (\x*.21,-12.5*.30) -- (\x*.21,.48);\node[font=\sffamily\scriptsize,text=muted,anchor=north] at (\x*.21,-12.5*.30-.10) {\x};}
@@ -43,8 +11,8 @@
 \foreach \a/\b [count=\i from 0] in {#3}{\pgfmathsetmacro{\yy}{-\i*.30}\ifnum\b=99\relax\fill[accenttext] (\a*.21,\yy) circle (1.55pt);\node[font=\sffamily\scriptsize,text=muted,anchor=west] at (-2.05,\yy) {Iteration 2 missing};\else\draw[accent,line width=.65pt] (\a*.21,\yy)--(\b*.21,\yy);\fill[accenttext] (\a*.21,\yy) circle (1.55pt);\draw[graphite,line width=.55pt] (\b*.21,\yy) ++(-1.6pt,-1.6pt) rectangle ++(3.2pt,3.2pt);\fi}
 \end{scope}}
 \newcommand{\papertitle}{\begin{@twocolumnfalse}
-\noindent\begin{minipage}{.58\textwidth}\logohorizontal\end{minipage}\hfill\begin{minipage}{.4\textwidth}\raggedleft\smallcap{02 / PUBLICATIONS}\\[-1pt]{\sffamily\footnotesize\color{muted} Research note \textbullet{} 22 December 2026}\end{minipage}
-\par\vspace{4pt}{\color{accent}\rule{\textwidth}{1.1pt}}\par\vspace{6pt}
+\noindent\begin{minipage}{.58\textwidth}\logohorizontal\end{minipage}\hfill\begin{minipage}{.4\textwidth}\raggedleft{\sffamily\footnotesize\color{muted} Research note \textbullet{} 22 December 2026}\end{minipage}
+\par\vspace{4pt}{\color{line}\rule{\textwidth}{.6pt}}\par\vspace{6pt}
 {\sffamily\bfseries\fontsize{25}{28}\selectfont Same Qualifications, Different Gender\par}
 \vspace{2pt}{\sffamily\large\color{graphite} A counterfactual audit of gender cues in language model scoring\par}
 \vspace{6pt}{\bfseries Florian Meister}\quad{\small Independent research \textbullet{} \href{https://iammeister.de}{iammeister.de}}\par
@@ -55,7 +23,7 @@
 \end{@twocolumnfalse}}
 \begin{document}
 \twocolumn[\papertitle]
-\thispagestyle{fancy}
+\thispagestyle{firstpage}
 \section{Introduction}
 A suitability assessment should depend on qualifications relevant to a position. In a language model prompt, an explicit gender cue can change the input without changing those qualifications. This creates a controlled test of score invariance without requiring a human to assign the correct absolute score to each profile.
 
