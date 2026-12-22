@@ -13,3 +13,12 @@ paper/*.blg
 paper/*.fls
 paper/*.fdb_latexmk
 .DS_Store
+
+# Second publication build artifacts
+paper-02/*.aux
+paper-02/*.log
+paper-02/*.out
+paper-02/*.bbl
+paper-02/*.blg
+paper-02/*.fls
+paper-02/*.fdb_latexmk
