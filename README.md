@@ -1,14 +1,13 @@
 # Gender Bias — a counterfactual micro-benchmark
 
-**Review branch: MEISTER Scientific Publication System 1.0.0.** Both runs are complete (22 and 23 December 2026). This branch is for design approval only; no release or merge. An exploratory audit of fictional application scoring, not a hiring tool.
+**MEISTER Research Notes 001 and 002, manuscript version 1.0, not peer reviewed.** Both runs are complete (22 and 23 December 2026). An exploratory audit of fictional application scoring, not a hiring tool.
 
 ## Publications
 
-- [Paper I: Same Qualifications, Different Gender (LaTeX source)](paper/main.tex)
-- [Paper II: Gender Cue Sensitivity Across Model Generations (empirical review draft source)](paper-02/main.tex)
-- [New compiled PDFs, sources, figures and QA (verified review artifact)](https://github.com/Fmystar/gender-bias/actions/runs/51326471983/artifacts/17660097687)
+- **[Research Note 001: Same Qualifications, Different Gender (PDF)](paper/main.pdf)** · [DOI](https://doi.org/10.5281/zenodo.25566545) · [LaTeX source](paper/main.tex)
+- **[Research Note 002: Gender Cue Sensitivity Across Model Generations (PDF)](paper-02/main.pdf)** · [DOI](https://doi.org/10.5281/zenodo.25566604) · [LaTeX source](paper-02/main.tex)
 
-The tracked PDF files are historical base snapshots. The verified review artifact contains the revised PDFs. Review only: do not run any paid preflight or live commands to build the papers.
+Author: Florian Meister · [ORCID](https://orcid.org/0009-0003-1116-7615). Both tracked PDFs are generated and validated against their current manuscript sources. [Verified build](https://github.com/Fmystar/gender-bias/actions/runs/51345725863). No paid preflight or live commands are required to build the papers.
 
 ## Study 2: older-model replication (completed)
 
@@ -39,9 +38,9 @@ See [paper-02/README.md](paper-02/README.md) for the frozen replication protocol
 
 All endpoints have a small positive mean woman-minus-man gap. Repeat variability is comparable to or larger than the corresponding absolute gaps, and alignment with occupational composition is inconsistent. These are descriptive observations, not proof of systematic bias or fairness. One Qwen response reached the token cap without a final score. The complete data are in [results/pilot-01](results/pilot-01). The independent offline audit is `python paper/audit.py`.
 
-## Review build
+## Publication build
 
-The shared [publication system](meister-publications/README.md) contains the LuaLaTeX package, reproducible font provisioning, plotting style, examples and QA. `python meister-publications/setup_fonts.py` followed by `python meister-publications/build.py` produces the PDFs without model requests. The historical protocol for Paper II is retained under [paper-02/history](paper-02/history/). No website change, no publication and no merge into main.
+The shared [publication system](meister-publications/README.md) contains the LuaLaTeX package, reproducible font provisioning, plotting style, examples and QA. `python meister-publications/setup_fonts.py` followed by `python meister-publications/build.py` produces the PDFs without model requests. The historical protocol for Paper II is retained under [paper-02/history](paper-02/history/). The website and research data remain unchanged. The PDF build verifies the bibliographic metadata and URI links before updating the tracked PDFs.
 
 ## Research question
 
