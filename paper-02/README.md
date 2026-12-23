@@ -1,6 +1,6 @@
 # Gender Cue Sensitivity Across Model Generations
 
-Second research note. **Pre-data protocol: no empirical results for the additional models yet.** The first research note, its raw data and frozen protocol remain in `paper/` and `results/pilot-01/`. This study reuses the same prompts, schedule, iterations, token limit and scoring rules. The prior paper is cited at its original immutable commit.
+Second research note. **Empirical research note, design review draft.** Data collection completed on 23 December 2026; all 168 new responses valid. The first research note, its raw data and frozen protocol remain in `paper/` and `results/pilot-01/`. This study reuses the same prompts, schedule, iterations, token limit and scoring rules. The prior paper is cited at its original immutable commit.
 
 From the repository root, with the existing virtual environment active and a credit-limited OpenRouter key in the local `.env`:
 
@@ -17,7 +17,7 @@ Preflight is mandatory, paid (three unrelated calibration requests), and stored 
 
 ## Model configuration
 
-The selected model IDs and release dates are documented in [config.legacy.json](../config.legacy.json). Routing requests use OpenAI, Google AI Studio and DeepInfra respectively. Listed on OpenRouter on 22 December 2026; actual key access is not verified until preflight. The aliases are not archival snapshots of historical weights. The code checks that the returned model ID and provider name match the request. If the API reports a different canonical ID, review it rather than bypassing that check.
+The selected model IDs and release dates are documented in [config.legacy.json](../config.legacy.json). Routing requests use OpenAI, Google AI Studio and DeepInfra respectively. All three configured model/provider identities matched the returned identities during the completed run. The aliases are not archival snapshots of historical weights. The code checks that the returned model ID and provider name match the request. If the API reports a different canonical ID, review it rather than bypassing that check.
 
 ## Analysis
 
@@ -33,9 +33,4 @@ Review all outputs before publishing. To publish only the second run, use `git a
 
 ## Paper
 
-`main.tex` is the English pre-data manuscript, not a completed empirical paper. It uses the shared white-background monochrome MEISTER style in `../paper/meister-style.tex`. Once data are collected, the generated tables and figure are automatically included, but the abstract, results, discussion and conclusion must be rewritten to reflect the actual evidence before publication.
-
-```bash
-cd paper-02
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-```
+`main.tex` is the manually revised empirical research note. The immutable pre-data source is retained under `history/` and in Git history. Do not compile the archive against the later result directory. Both notes use `../meister-publications/meister-paper.sty`; build from the repository root with `python meister-publications/build.py` after provisioning desktop fonts. The new presentation rounds exact values half-up. Existing result files are unmodified. No new API queries are necessary.
