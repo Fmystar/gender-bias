@@ -75,8 +75,7 @@
  title .tl_gset:N=\g_meister_title_tl,
  subtitle .tl_gset:N=\g_meister_subtitle_tl,
  author .tl_gset:N=\g_meister_author_tl,
- type .choices:nn={Research Note,Research Protocol,Working Paper,Technical Report}
-   {\tl_gset_eq:NN \g_meister_type_tl \l_keys_choice_tl},
+ type .tl_gset:N=\g_meister_type_tl,
  date .tl_gset:N=\g_meister_date_tl,
  version .tl_gset:N=\g_meister_version_tl,
  status .tl_gset:N=\g_meister_status_tl,
@@ -106,6 +105,7 @@
  \vspace{10pt}
 }
 \NewDocumentCommand{\MakeMeisterTitle}{}{
+ \str_case:VnF \g_meister_type_tl {{Research~Note}{} {Research~Protocol}{} {Working~Paper}{} {Technical~Report}{}}{\PackageError{meister-paper}{Invalid publication type}{Use a documented publication type.}}
  \tl_if_empty:NT\g_meister_title_tl{\PackageError{meister-paper}{Missing title}{Set title in MeisterSetup.}}
  \tl_if_empty:NT\g_meister_date_tl{\PackageError{meister-paper}{Missing document date}{Use the actual manuscript or publication date.}}
  \tl_if_empty:NT\g_meister_abstract_tl{\PackageError{meister-paper}{Missing abstract}{Set MeisterAbstract.}}
