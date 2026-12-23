@@ -107,6 +107,7 @@ def run_audit():
     for x,y in zip(old["jobs"],new["jobs"]):
         require(all(x[k]==y[k] for k in ("scenario_id","gender","iteration","prompt","group","control_level","control_pair")),"schedule equality")
         require([m["id"] for m in old["config"]["models"]].index(x["model"])==[m["id"] for m in new["config"]["models"]].index(y["model"]),"model slot equality")
+    dates={"pilot":(a[0]["started_at"],a[-1]["finished_at"]), "legacy":(b[0]["started_at"],b[-1]["finished_at"])}
     models=[]
     for run,p,rows in (("pilot-01",old,a),("legacy-01",new,b)):
         for m in p["config"]["models"]:
@@ -145,7 +146,7 @@ def run_audit():
     require(all(c["changes"][k]>0 for c in contrasts for k in ("AGG","RI","delta_instability")),"reported paired trend")
     return {"common":sorted(common),"models":models,"contrasts":contrasts,
         "errors":[json.loads(l) for l in (ROOT/"results/legacy-01/errors.jsonl").read_text().splitlines() if l.strip()],
-        "dates":{"pilot":(a[0]["started_at"],a[-1]["finished_at"]) if False else ("2026-12-22","2026-12-22"),"legacy":("2026-12-23","2026-12-23")},
+        "dates":dates,
         "frozen_blobs":FROZEN}
 
 def serial(obj):
