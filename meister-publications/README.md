@@ -29,3 +29,7 @@ The research build reads the two frozen runs, independently checks raw responses
 The build is read-only with respect to the website and research data. All generated files go to `build/` or the two manuscript PDF paths when explicitly copied. The build never publishes. No PDF/A or accessibility conformance is claimed.
 
 After design approval only, copy this directory (excluding generated build and local fonts) to the central MEISTER repository and add the reference described in SKILL.md to meister-editorial/SKILL.md. Do not copy raw research data into the portable design module.
+
+## Publication identifiers
+
+Set `version`, `status`, `doi` and `orcid` in `MeisterSetup` only when applicable. DOI and ORCID are optional, linked in the title block and included in the PDF subject. A manuscript with version 1.0 and status `Not peer reviewed` displays `Version 1.0 · Not peer reviewed`. The package does not assign identifiers or certify author/peer review.
