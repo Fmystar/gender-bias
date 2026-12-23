@@ -28,7 +28,7 @@ jobs:
       - name: Install local build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-publishers lmodern poppler-utils libcairo2
+          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-publishers texlive-science lmodern poppler-utils libcairo2
           python -m pip install -r meister-publications/requirements-publications.txt
       - name: Verify unchanged frozen data and original runner
         run: |
