@@ -110,7 +110,7 @@
  \textcolor{graphite}{Independent~research}\quad\href{https://iammeister.de}{iammeister.de}\par}
  \tl_if_empty:NF\g_meister_orcid_tl{
   \vspace{2pt}{\sffamily\fontsize{9}{11}\selectfont\color{graphite}
-  ORCID:~\href{https://orcid.org/\tl_use:N\g_meister_orcid_tl}{\tl_use:N\g_meister_orcid_tl}
+  ORCID:~\use:c{hyper@linkurl}{\tl_use:N\g_meister_orcid_tl}{https://orcid.org/\tl_use:N\g_meister_orcid_tl}
   \tl_if_empty:NF\g_meister_doi_tl{\quad\textperiodcentered\quad DOI:~\href{https://doi.org/\tl_use:N\g_meister_doi_tl}{\tl_use:N\g_meister_doi_tl}}\par}}
  \tl_if_empty:NT\g_meister_orcid_tl{\tl_if_empty:NF\g_meister_doi_tl{
   \vspace{2pt}{\sffamily\fontsize{9}{11}\selectfont\color{graphite}
