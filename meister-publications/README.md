@@ -32,4 +32,4 @@ After design approval only, copy this directory (excluding generated build and l
 
 ## Publication identifiers
 
-Set `version`, `status`, `doi` and `orcid` in `MeisterSetup` only when applicable. DOI and ORCID are optional, linked in the title block and included in the PDF subject. A manuscript with version 1.0 and status `Not peer reviewed` displays `Version 1.0 · Not peer reviewed`. The package does not assign identifiers or certify author/peer review.
+Set `number`, `version`, `status`, `doi` and `orcid` in `MeisterSetup` only when applicable. DOI and ORCID are optional, linked in the title block and stored as dedicated PDF information fields. A manuscript with version 1.0 and status `Not peer reviewed` displays `Version 1.0 · Not peer reviewed`. The full PDF title includes the subtitle. The PDF subject is assembled as MEISTER, publication type, optional supplied number, version and review status. The package does not assign identifiers or certify author/peer review.
