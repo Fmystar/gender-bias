@@ -33,11 +33,16 @@ def compile_doc(src,name,fallback=False,onecolumn=False):
     out=BUILD/"tex"/name
     out.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy()
+    cache=BUILD/"font-cache"
+    cache.mkdir(parents=True,exist_ok=True)
+    env["TEXMFCACHE"]=str(cache)
     env["TEXINPUTS"]=str(SYSTEM)+os.pathsep+env.get("TEXINPUTS","")
     env["SOURCE_DATE_EPOCH"]="1797984000"
     env["FORCE_SOURCE_DATE"]="1"
     wrapper=src.parent/f".meister-{name}.tex"
     text=src.read_text(encoding="utf-8")
+    # Resolve the shared root absolutely so luaotfload never caches different relative paths.
+    text=re.sub(r"\\newcommand\{\\MeisterRoot\}\{[^}]*\}",lambda _: r"\newcommand{\MeisterRoot}{"+SYSTEM.as_posix()+"}",text,count=1)
     if fallback:
         text=text.replace(r"\usepackage{meister-paper}",r"\usepackage[fallback]{meister-paper}")
     if onecolumn:
