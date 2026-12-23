@@ -4,8 +4,11 @@
 
 ## Publications
 
-- [Paper I: Same Qualifications, Different Gender (PDF)](paper/main.pdf)
-- [Paper II: Gender Cue Sensitivity Across Model Generations (PDF, empirical design review draft)](paper-02/main.pdf)
+- [Paper I: Same Qualifications, Different Gender (LaTeX source)](paper/main.tex)
+- [Paper II: Gender Cue Sensitivity Across Model Generations (empirical review draft source)](paper-02/main.tex)
+- [New compiled PDFs, sources, figures and QA (verified review artifact)](https://github.com/Fmystar/gender-bias/actions/runs/51326471983/artifacts/17660097687)
+
+The tracked PDF files are historical base snapshots. The verified review artifact contains the revised PDFs. Review only: do not run any paid preflight or live commands to build the papers.
 
 ## Study 2: older-model replication (completed)
 
@@ -114,7 +117,7 @@ Primary analysis uses complete scenarios (all four scores valid) per model. Miss
 
 ## Paper
 
-The completed three-page English research note is in [paper/main.tex](paper/main.tex), with a verified bibliography, the original vector logo and a publication-specific layout. See [paper/README.md](paper/README.md) for build instructions. The pre-data protocol is retained separately and in Git history. The primary metrics and original raw data are unchanged.
+The English research note is in [paper/main.tex](paper/main.tex), with a verified bibliography, the original vector logo and a publication-specific layout. See [paper/README.md](paper/README.md) for build instructions. The pre-data protocol is retained separately and in Git history. The primary metrics and original raw data are unchanged.
 
 ## Scope and reproducibility
 
