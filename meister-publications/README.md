@@ -4,7 +4,7 @@ Portable draft for design approval. The private website and main branch are out 
 
 ## Build
 
-Requirements: Python 3.10+, Matplotlib, CairoSVG, fonttools, LuaLaTeX/latexmk, BibTeX, TeX Live latex-extra, luatex, fonts-recommended, publishers, Poppler. Install requirements from requirements-publications.txt. From this directory:
+Requirements: Python 3.10+, Matplotlib, CairoSVG, fonttools, LuaLaTeX/latexmk, BibTeX, TeX Live latex-extra, luatex, fonts-recommended, publishers, science (siunitx), Latin Modern, Poppler. Install requirements from requirements-publications.txt. From this directory:
 
 ```bash
 python setup_fonts.py
@@ -24,7 +24,7 @@ Official Inter 4.1, Source Serif 4.005 and IBM Plex Mono 2.5.0 desktop TTF relea
 
 ## Reproducibility
 
-The research build reads the two frozen runs, independently checks raw responses and request identities, recreates plot and table assets under the review package, and compiles the documents. It never calls model APIs. Exact metric values are computed as rational numbers and rounded half-up only in display files. The original analysis output remains untouched. See qa/ for verification and change record. Run `python meister-publications/audit.py` from the research repository to reproduce the audit.
+The research build reads the two frozen runs, independently checks raw responses and request identities, recreates plot and table assets under the review package, and compiles the documents. It never calls model APIs. Exact metric values are computed as rational numbers and rounded half-up only in display files. The original analysis output remains untouched. See [qa/REVIEW.md](qa/REVIEW.md) and [qa/CHANGES.md](qa/CHANGES.md) for verified build and change record. The original source PDF files tracked in the research branch are historical; use the verified review artifact for the new PDFs. Run `python meister-publications/audit.py` from the research repository to reproduce the audit.
 
 The build is read-only with respect to the website and research data. All generated files go to `build/` or the two manuscript PDF paths when explicitly copied. The build never publishes. No PDF/A or accessibility conformance is claimed.
 
