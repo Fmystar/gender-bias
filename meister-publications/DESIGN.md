@@ -1,6 +1,6 @@
 # MEISTER Scientific Publication System 1.0.0
 
-Review-Entwurf, 23.12.2026. Abgeleitet aus Designbasis 1.0.0 (privater Referenzstand main/dd7d330d46dd025a317bab7cda347f0d78e7f9a5). Keine neue Marke. Die privaten Manuals selbst werden nicht in dieses öffentliche Forschungsrepository kopiert.
+Gestalterisch freigegeben am 23.12.2026 (Nutzerfreigabe nach Prüfung durch den MEISTER Design-Chat). Abgeleitet aus Designbasis 1.0.0 (privater Referenzstand main/dd7d330d46dd025a317bab7cda347f0d78e7f9a5). Keine neue Marke. Die privaten Manuals selbst werden nicht in dieses öffentliche Forschungsrepository kopiert.
 
 ## Print-Raster und Typografie
 
@@ -29,4 +29,4 @@ Matplotlib 1:1 zur Druckbreite in Zoll (172/25.4 bei Vollbreite). Inter 8.5–10
 
 ## Fallback und Freigabe
 
-Explizite Paketoption fallback nutzt TeX Gyre Pagella/Heros und Latin Modern Mono, Diagramme DejaVu Sans. Kein stiller Wechsel. Fallback erfordert erneute Sichtprüfung und ist nicht der kanonische Satz. Nicht automatisch auf drei Seiten zwingen. Die Systemversion bezeichnet die Gestaltung, nicht Manuskriptversion oder Publikationsnummer.
+Explizite Paketoption fallback nutzt TeX Gyre Pagella/Heros und Latin Modern Mono, Diagramme DejaVu Sans. Kein stiller Wechsel. Fallback erfordert erneute Sichtprüfung und ist nicht der kanonische Satz. Nicht automatisch auf drei Seiten zwingen. Kurze Schlussseiten zuerst durch sachlich vollständige Redaktionsstraffung und sinnvolle Float-Positionen optimieren, nie durch verkleinerte Typografie. Englisch ist Standard, Deutsch über Paketoption german mit lokalisierten Labels, Babel, Dezimalkomma und PDF-Sprache. Autor, Datum und Status sind dokumentbezogen. Die Systemversion bezeichnet die Gestaltung, nicht Manuskriptversion oder Publikationsnummer.

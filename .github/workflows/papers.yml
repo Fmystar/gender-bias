@@ -3,9 +3,11 @@ on:
   push:
     branches:
       - meister-publications-1.0.0
+      - publication-integration-1.0.0
       - main
     paths:
       - 'meister-publications/**'
+      - 'research-publications/**'
       - 'paper/**'
       - 'paper-02/**'
       - '.github/workflows/papers.yml'
@@ -17,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   review:
-    if: github.ref == 'refs/heads/meister-publications-1.0.0' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/publication-integration-1.0.0' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -31,17 +33,28 @@ jobs:
       - name: Install local build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-publishers texlive-science lmodern poppler-utils libcairo2
+          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-publishers texlive-science texlive-lang-german lmodern poppler-utils libcairo2
           python -m pip install -r meister-publications/requirements-publications.txt
       - name: Verify unchanged frozen data and original runner
         run: |
           git diff --exit-code b457de32f07c5ef39d36f9f409c098411e532011 -- results benchmark.py legacy.py config.json config.legacy.json dataset.json evaluate.py compare.py paper/protocol-v1.tex paper/protocol-v1-references.bib
-          python meister-publications/audit.py > /tmp/meister-audit.json
+          python research-publications/audit.py > /tmp/meister-audit.json
       - name: Provision pinned official desktop fonts
         run: python meister-publications/setup_fonts.py
       # Shared absolute font root prevents stale relative-path font cache entries.
-      - name: Build and verify actual research notes and examples twice
-        run: python meister-publications/build.py --repeat
+      - name: Test portable package in isolated non-research directory
+        run: |
+          isolated="$(mktemp -d)"
+          cp -a meister-publications "$isolated/"
+          cd "$isolated"
+          test ! -e results
+          test ! -e paper
+          test ! -e research-publications
+          python meister-publications/build.py --repeat --epoch 1797984000
+          python meister-publications/build.py --document Independent=meister-publications/examples/reference-de.tex --repeat --epoch 1797984000
+          cp -a meister-publications/build "$GITHUB_WORKSPACE/portable-check"
+      - name: Build and verify actual research notes twice
+        run: python research-publications/build.py --repeat
       - name: Verify bibliographic PDF metadata and links
         run: |
           python - <<'PY'
@@ -78,24 +91,26 @@ jobs:
           git show b457de32f07c5ef39d36f9f409c098411e532011:paper-02/main.pdf > review-delivery/before/Paper-02-before-mixed-status.pdf
           pdftoppm -r 115 -png review-delivery/before/Paper-01-before.pdf review-delivery/before/Paper-01-before
           pdftoppm -r 115 -png review-delivery/before/Paper-02-before-mixed-status.pdf review-delivery/before/Paper-02-before
-          cp -r meister-publications/build/{pdf,figures,qa,renders} review-delivery/
+          cp -r meister-publications/build/{pdf,qa,renders} review-delivery/
+          cp -r research-publications/build/figures review-delivery/
+          cp -r portable-check review-delivery/portable-check
           python - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile, ZIP_DEFLATED
           import subprocess
-          selected = subprocess.check_output(['git','ls-files','-z','meister-publications','paper','paper-02','results','benchmark.py','legacy.py','evaluate.py','compare.py','config.json','config.legacy.json','dataset.json','README.md','requirements.txt'],text=True).split('\0')
+          selected = subprocess.check_output(['git','ls-files','-z','meister-publications','research-publications','paper','paper-02','results','benchmark.py','legacy.py','evaluate.py','compare.py','config.json','config.legacy.json','dataset.json','README.md','requirements.txt'],text=True).split('\0')
           with ZipFile('review-delivery/MEISTER-Publications-1.0.0-Sources.zip','w',ZIP_DEFLATED) as z:
               for p in selected:
                   if p and p not in ('paper/main.pdf','paper-02/main.pdf') and not p.lower().endswith(('.ttf','.otf','.woff','.woff2')):
                       z.write(p,p)
-              for p in Path('meister-publications/build/figures').glob('*'):
+              for p in Path('research-publications/build/figures').glob('*'):
                   if p.is_file(): z.write(p,p.as_posix())
               for p in Path('meister-publications/build/qa').glob('*'):
                   if p.is_file(): z.write(p,p.as_posix())
               z.write('meister-publications/build/pdf/MEISTER-Paper-01.pdf','paper/main.pdf')
               z.write('meister-publications/build/pdf/MEISTER-Paper-02.pdf','paper-02/main.pdf')
-              z.write('meister-publications/build/pdf/MEISTER-Reference.pdf','meister-publications/examples/reference.pdf')
-              z.write('meister-publications/build/pdf/MEISTER-Reference-Single-Column.pdf','meister-publications/examples/reference-single-column.pdf')
+              z.write('portable-check/pdf/MEISTER-Reference.pdf','meister-publications/examples/reference.pdf')
+              z.write('portable-check/pdf/MEISTER-Reference-Single-Column.pdf','meister-publications/examples/reference-single-column.pdf')
               z.write('meister-publications/assets/meister-logo-horizontal.pdf','meister-publications/assets/meister-logo-horizontal.pdf')
           PY
       - uses: actions/upload-artifact@v4
@@ -108,7 +123,10 @@ jobs:
         if: failure()
         with:
           name: MEISTER-build-diagnostics
-          path: meister-publications/build/
+          path: |
+            meister-publications/build/
+            research-publications/build/
+            portable-check/
           if-no-files-found: ignore
 
       - name: Synchronize tracked paper PDFs

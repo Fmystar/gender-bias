@@ -1,4 +1,4 @@
-"""Build the portable publication system and, optionally, the two real research notes.
+"""Build arbitrary MEISTER manuscripts and standalone reference examples.
 
 The only network-dependent step is setup_fonts.py, which is deliberately separate.
 All generated assets stay in build/ and no API is called.
@@ -11,12 +11,9 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
-from figures import main as generate_figures
-from audit import serial
 from setup_fonts import verify
 
 SYSTEM=Path(__file__).resolve().parent
-REPO=SYSTEM.parent
 BUILD=SYSTEM/"build"
 
 def run(args,cwd=None,env=None):
@@ -34,16 +31,17 @@ def compile_doc(src,name,fallback=False,onecolumn=False):
     out.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy()
     env["TEXINPUTS"]=str(SYSTEM)+os.pathsep+env.get("TEXINPUTS","")
-    env["SOURCE_DATE_EPOCH"]="1797984000"
     env["FORCE_SOURCE_DATE"]="1"
     wrapper=src.parent/f".meister-{name}.tex"
     text=src.read_text(encoding="utf-8")
     # Resolve the shared root absolutely so luaotfload never caches different relative paths.
     text=re.sub(r"\\newcommand\{\\MeisterRoot\}\{[^}]*\}",lambda _: r"\newcommand{\MeisterRoot}{"+SYSTEM.as_posix()+"}",text,count=1)
     if fallback:
-        text=text.replace(r"\usepackage{meister-paper}",r"\usepackage[fallback]{meister-paper}")
+        text=re.sub(r"\\usepackage(?:\[([^]]*)\])?\{meister-paper\}",lambda m: r"\usepackage["+((m.group(1)+",") if m.group(1) else "")+r"fallback]{meister-paper}",text,count=1)
     if onecolumn:
         text=text.replace("[11pt,a4paper,twocolumn]","[11pt,a4paper]")
+    if wrapper.exists():
+        raise FileExistsError(wrapper)
     wrapper.write_text(text,encoding="utf-8")
     try:
         log=run(["latexmk","-lualatex","-interaction=nonstopmode","-halt-on-error","-file-line-error",
@@ -98,37 +96,36 @@ def prepare_logo():
     cairosvg.svg2pdf(bytestring=svg.encode("utf-8"),write_to=str(SYSTEM/"assets/meister-logo-horizontal.pdf"))
     return sha(source)
 
-def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--fallback",action="store_true",help="Explicit noncanonical review font set")
-    parser.add_argument("--example-only",action="store_true")
-    parser.add_argument("--repeat",action="store_true",help="Repeat clean compilation and compare extracted text and rendered pixels")
-    args=parser.parse_args()
+def build_documents(docs, fallback=False, repeat=False, epoch=None):
+    """Compile explicit (source path, output stem, one-column override) tuples."""
     BUILD.mkdir(exist_ok=True)
-    # This epoch is a deterministic build timestamp, not a publication claim.
-    os.environ["SOURCE_DATE_EPOCH"]="1797984000"
+    if epoch is None:
+        epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch is None:
+        from datetime import datetime, timezone
+        epoch = int(datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0).timestamp())
+    os.environ["SOURCE_DATE_EPOCH"]=str(int(epoch))
     os.environ["FORCE_SOURCE_DATE"]="1"
     os.environ["MPLBACKEND"]="Agg"
-    lock=None if args.fallback else verify()
+    lock=None if fallback else verify()
     logo=prepare_logo()
-    report=generate_figures(BUILD/"figures",args.fallback,args.example_only)
     qa=BUILD/"qa";qa.mkdir(exist_ok=True)
-    if report:
-        (qa/"data-audit.json").write_text(json.dumps(report,default=serial,indent=2)+"\n",encoding="utf-8")
-    docs=[(SYSTEM/"examples/reference.tex","MEISTER-Reference",False),(SYSTEM/"examples/reference.tex","MEISTER-Reference-Single-Column",True)]
-    if not args.example_only:
-        docs=[(REPO/"paper/main.tex","MEISTER-Paper-01",False),(REPO/"paper-02/main.tex","MEISTER-Paper-02",False)]+docs
     results=[]
+    names=[name for _,name,_ in docs]
+    if not docs or len(set(names)) != len(names) or any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*",n) for n in names):
+        raise ValueError("Provide unique safe output names")
     for src,name,onecolumn in docs:
-        pdf,log=compile_doc(src,name,args.fallback,onecolumn)
-        result=inspect(pdf,log,args.fallback)
-        if args.repeat:
+        src=Path(src).resolve()
+        if not src.is_file(): raise FileNotFoundError(src)
+        pdf,log=compile_doc(src,name,fallback,onecolumn)
+        result=inspect(pdf,log,fallback)
+        if repeat:
             before=(qa/f"{name}-text.txt").read_bytes()
             hashes={p.name:sha(p) for p in (BUILD/"renders"/name).glob("page-*.png")}
             first=sha(pdf)
             shutil.rmtree(BUILD/"tex"/name)
-            pdf,log=compile_doc(src,name,args.fallback,onecolumn)
-            repeated=inspect(pdf,log,args.fallback)
+            pdf,log=compile_doc(src,name,fallback,onecolumn)
+            repeated=inspect(pdf,log,fallback)
             after={p.name:sha(p) for p in (BUILD/"renders"/name).glob("page-*.png")}
             repeated["repeat"]={"binary_identical":first==sha(pdf),
                 "text_identical":before==(qa/f"{name}-text.txt").read_bytes(),
@@ -144,9 +141,35 @@ def main():
         except RuntimeError:versions[command]="version unavailable"
     import matplotlib, numpy, cairosvg
     versions.update(matplotlib=matplotlib.__version__,numpy=numpy.__version__,cairosvg=cairosvg.__version__)
-    summary={"system":"1.0.0","fallback":args.fallback,"font_lock":lock,"logo_sha256":logo,"versions":versions,"documents":results}
+    summary={"system":"1.0.0","fallback":fallback,"font_lock":lock,"logo_sha256":logo,"versions":versions,"source_date_epoch":int(epoch),"documents":results}
     (qa/"build-report.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     print("Build and automated QA completed. Visual review remains a separate step.")
+    return summary
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fallback",action="store_true")
+    parser.add_argument("--repeat",action="store_true")
+    parser.add_argument("--epoch",type=int,help="Explicit reproducible SOURCE_DATE_EPOCH")
+    parser.add_argument("--example-only",action="store_true",help="Compatibility alias; examples are the default")
+    parser.add_argument("--document",action="append",default=[],metavar="NAME=PATH",help="Build one or more caller-supplied manuscripts instead of examples")
+    args=parser.parse_args()
+    if args.document and args.example_only:
+        parser.error("--document and --example-only cannot be combined")
+    if args.document:
+        docs=[]
+        for spec in args.document:
+            name,sep,path=spec.partition("=")
+            if not sep or not path: parser.error("Use --document NAME=PATH")
+            docs.append((Path(path).resolve(),name,False))
+    else:
+        if args.epoch is not None: os.environ["SOURCE_DATE_EPOCH"]=str(args.epoch)
+        from figures import main as generate_examples
+        generate_examples(BUILD/"figures",args.fallback)
+        docs=[(SYSTEM/"examples/reference.tex","MEISTER-Reference",False),
+              (SYSTEM/"examples/reference.tex","MEISTER-Reference-Single-Column",True),
+              (SYSTEM/"examples/reference-de.tex","MEISTER-Reference-DE",False)]
+    build_documents(docs,args.fallback,args.repeat,args.epoch)
 
 if __name__=="__main__":
     main()

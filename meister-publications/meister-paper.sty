@@ -2,6 +2,9 @@
 \ProvidesPackage{meister-paper}[2026/12/23 v1.0.0 MEISTER scientific publication system]
 \providecommand{\MeisterRoot}{.}
 \newif\ifmeisterfallback
+\newif\ifmeistergerman
+\DeclareOption{german}{\meistergermantrue}
+\DeclareOption{english}{\meistergermanfalse}
 \DeclareOption{fallback}{\meisterfallbacktrue}
 \ProcessOptions\relax
 \RequirePackage{iftex}
@@ -19,12 +22,17 @@
   \setmonofont{IBMPlexMono-Regular.ttf}[Path=\MeisterRoot/assets/fonts/,BoldFont=IBMPlexMono-Bold.ttf,ItalicFont=IBMPlexMono-Italic.ttf,BoldItalicFont=IBMPlexMono-BoldItalic.ttf,Scale=MatchLowercase]
 \fi
 \setmathfont{latinmodern-math.otf}
-\RequirePackage[english]{babel}
+\ifmeistergerman
+  \RequirePackage[ngerman]{babel}
+\else
+  \RequirePackage[english]{babel}
+\fi
 \RequirePackage[a4paper,margin=19mm,top=21mm,bottom=19mm,headheight=20pt,headsep=6mm]{geometry}
 \RequirePackage{microtype,booktabs,array,graphicx,float,caption,fancyhdr,titlesec,etoolbox,siunitx,tabularx,placeins,flushend}
 \RequirePackage[table]{xcolor}
 \RequirePackage{xurl}
 \RequirePackage[hidelinks,unicode]{hyperref}
+\ifmeistergerman\hypersetup{pdflang={de-DE}}\else\hypersetup{pdflang={en}}\fi
 \definecolor{ink}{HTML}{191A1C}
 \definecolor{graphite}{HTML}{414447}
 \definecolor{muted}{HTML}{64666A}
@@ -50,6 +58,7 @@
 \renewcommand{\arraystretch}{1.12}
 \setlength{\tabcolsep}{4pt}
 \sisetup{group-digits=false,table-number-alignment=center,output-decimal-marker={.}}
+\ifmeistergerman\sisetup{output-decimal-marker={,}}\fi
 \titleformat{\section}{\sffamily\bfseries\fontsize{13}{16}\selectfont\color{ink}}{\thesection}{.65em}{}
 \titleformat{\subsection}{\sffamily\bfseries\fontsize{11}{14}\selectfont\color{ink}}{\thesubsection}{.6em}{}
 \titlespacing*{\section}{0pt}{11pt plus 2pt}{4pt}
@@ -75,7 +84,6 @@
 \tl_new:N \g_meister_running_tl
 \tl_new:N \g_meister_keywords_tl
 \tl_new:N \g_meister_abstract_tl
-\tl_gset:Nn \g_meister_author_tl {Florian~Meister}
 \tl_gset:Nn \g_meister_type_tl {Research~Note}
 \keys_define:nn {meister}{
  title .tl_gset:N=\g_meister_title_tl,
@@ -109,7 +117,7 @@
  \tl_use:N\g_meister_title_tl\par}
  \tl_if_empty:NF\g_meister_subtitle_tl{\vspace{3pt}{\raggedright\sffamily\fontsize{13}{16}\selectfont\color{graphite}\tl_use:N\g_meister_subtitle_tl\par}}
  \vspace{6pt}{\sffamily\fontsize{10}{13}\selectfont\textbf{\tl_use:N\g_meister_author_tl}\quad
- \textcolor{graphite}{Independent~research}\quad\href{https://iammeister.de}{iammeister.de}\par}
+ \textcolor{graphite}{\ifmeistergerman Unabhängige~Forschung\else Independent~research\fi}\quad\href{https://iammeister.de}{iammeister.de}\par}
  \tl_if_empty:NF\g_meister_orcid_tl{
   \vspace{2pt}{\sffamily\fontsize{9}{11}\selectfont\color{graphite}
   ORCID:~\use:c{hyper@linkurl}{\tl_use:N\g_meister_orcid_tl}{https://orcid.org/\tl_use:N\g_meister_orcid_tl}
@@ -117,14 +125,15 @@
  \tl_if_empty:NT\g_meister_orcid_tl{\tl_if_empty:NF\g_meister_doi_tl{
   \vspace{2pt}{\sffamily\fontsize{9}{11}\selectfont\color{graphite}
   DOI:~\href{https://doi.org/\tl_use:N\g_meister_doi_tl}{\tl_use:N\g_meister_doi_tl}\par}}}
- \vspace{8pt}{\sffamily\bfseries\fontsize{9}{11}\selectfont ABSTRACT\par}
+ \vspace{8pt}{\sffamily\bfseries\fontsize{9}{11}\selectfont \ifmeistergerman ZUSAMMENFASSUNG\else ABSTRACT\fi\par}
  \vspace{2pt}{\rmfamily\fontsize{10.5}{13}\selectfont\tl_use:N\g_meister_abstract_tl\par}
- \tl_if_empty:NF\g_meister_keywords_tl{\vspace{4pt}{\sffamily\fontsize{9}{11}\selectfont\textbf{Keywords:}~\tl_use:N\g_meister_keywords_tl\par}}
+ \tl_if_empty:NF\g_meister_keywords_tl{\vspace{4pt}{\sffamily\fontsize{9}{11}\selectfont\textbf{\ifmeistergerman Schlagwörter:\else Keywords:\fi}~\tl_use:N\g_meister_keywords_tl\par}}
  \vspace{10pt}
 }
 \NewDocumentCommand{\MakeMeisterTitle}{}{
  \str_case:VnF \g_meister_type_tl {{Research~Note}{} {Research~Protocol}{} {Working~Paper}{} {Technical~Report}{}}{\PackageError{meister-paper}{Invalid publication type}{Use a documented publication type.}}
  \tl_if_empty:NT\g_meister_title_tl{\PackageError{meister-paper}{Missing title}{Set title in MeisterSetup.}}
+ \tl_if_empty:NT\g_meister_author_tl{\PackageError{meister-paper}{Missing author}{Set author in MeisterSetup.}}
  \tl_if_empty:NT\g_meister_date_tl{\PackageError{meister-paper}{Missing document date}{Use the actual manuscript or publication date.}}
  \tl_if_empty:NT\g_meister_abstract_tl{\PackageError{meister-paper}{Missing abstract}{Set MeisterAbstract.}}
  \hypersetup{pdftitle={\tl_use:N\g_meister_title_tl\tl_if_empty:NF\g_meister_subtitle_tl{:\space\tl_use:N\g_meister_subtitle_tl}},pdfauthor={\tl_use:N\g_meister_author_tl},

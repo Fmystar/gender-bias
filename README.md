@@ -40,7 +40,7 @@ All endpoints have a small positive mean woman-minus-man gap. Repeat variability
 
 ## Publication build
 
-The shared [publication system](meister-publications/README.md) contains the LuaLaTeX package, reproducible font provisioning, plotting style, examples and QA. `python meister-publications/setup_fonts.py` followed by `python meister-publications/build.py` produces the PDFs without model requests. The historical protocol for Paper II is retained under [paper-02/history](paper-02/history/). The website and research data remain unchanged. The PDF build verifies the bibliographic metadata and URI links before updating the tracked PDFs.
+The shared [publication system](meister-publications/README.md) contains the LuaLaTeX package, reproducible font provisioning, plotting style, examples and QA. `python meister-publications/setup_fonts.py` followed by `python research-publications/build.py --repeat` produces the research PDFs without model requests. The portable core builds independent examples with `python meister-publications/build.py --repeat`. The historical protocol for Paper II is retained under [paper-02/history](paper-02/history/). The website and research data remain unchanged. The PDF build verifies bibliographic metadata and URI links. The study-specific audit and figure sources now live in research-publications/. Final scientific approval remains with the author.
 
 ## Research question
 

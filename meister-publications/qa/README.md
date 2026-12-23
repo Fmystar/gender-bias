@@ -1,3 +1,3 @@
-# QA
+# Portable QA
 
-The build records source hashes, input integrity, fonts, PDF metadata, page counts, text extraction, font embedding and compilation logs. Use qa/REVIEW.md to record the actual visual and grayscale inspection separately. Do not mark checks passed unless performed. No API requests, no PDF/A or accessibility certification.
+Run the standalone example build twice using the same epoch. Inspect the PDF information, font embedding, text, logs, links and all color/grayscale rendered pages in build/qa and build/renders. The example uses constructed values, not research data. Test new manuscript paths with --document NAME=PATH. Keep the actual study audit outside this module. Record actual passed, open, blocked and not applicable checks. No PDF/A or accessibility certification.

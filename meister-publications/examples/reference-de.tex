@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\newcommand{\MeisterRoot}{..}
+\usepackage[german]{meister-paper}
+\MeisterSetup{
+ title={Numerische Mittelwerte und reproduzierbare wissenschaftliche Dokumentation},
+ subtitle={Unabhängiges deutschsprachiges Satzbeispiel},
+ type={Technical Report},date={23. Dezember 2026},status={Satzbeispiel, keine Forschungsdaten},
+ author={MEISTER Editorial},running-title={DEUTSCHES SATZBEISPIEL},
+ keywords={Typografie, Reproduzierbarkeit, Mittelwert}
+}
+\MeisterAbstract{Dieses Referenzdokument prüft den deutschen wissenschaftlichen Satz unabhängig von einem Forschungsprojekt. Alle Werte sind konstruierte Beispiele, keine Messdaten.}
+\begin{document}
+\MakeMeisterTitle
+\section{Methode}
+Für eine endliche Folge mit \(n\) Elementen gilt
+\begin{equation}
+ \bar{x}=\frac{1}{n}\sum_{i=1}^{n} x_i .
+\end{equation}
+Die Zahlenfolge dient ausschließlich der Prüfung von Dezimalkomma, Umlauten, ß, Silbentrennung und mathematischen Zeichen.
+\begin{table}[htbp]\centering\MeisterTableFont
+\caption{Konstruierte Beispielwerte.}
+\begin{tabular}{@{}l S[table-format=1.2]@{}}\toprule
+Schritt & {Wert (Einheiten)}\\\midrule
+1 & 0.00\\
+2 & 2.00\\
+3 & 3.00\\
+4 & 4.00\\
+Nicht definiert & {--}\\\bottomrule
+\end{tabular}
+\end{table}
+\section{Darstellung}
+Die technische Kennung \MeisterCode{beispiel-001} und die Gleichung zeigen unterschiedliche Schriftrollen. Die Tabelle verwendet Booktabs \cite{booktabs}. Es liegen keine empirischen Beobachtungen vor.
+\section*{Daten und Code}
+Die vollständige illustrative Zahlenfolge steht in diesem Dokument. Es sind keine externen Forschungsdaten erforderlich.
+\bibliographystyle{IEEEtran}
+\MeisterBalance
+\bibliography{references}
+\end{document}

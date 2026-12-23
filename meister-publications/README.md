@@ -1,35 +1,33 @@
 # MEISTER Scientific Publication System 1.0.0
 
-Portable publication system used for the two research notes. The private website and its design repository remain out of scope. Copy this directory into a research project, keep the canonical assets and local build dependencies, and use the example as a starting point. The package is shared by both papers.
+Gestalterisch freigegeben am 23. Dezember 2026. Portable wissenschaftliche Publikationsbasis für MEISTER. Kein Website-Theme, keine Forschungsdaten, keine Modell-API. Fachliche Freigabe und Veröffentlichung bleiben je Manuskript separat.
 
-## Build
+## Installation und Build
 
-Requirements: Python 3.10+, Matplotlib, CairoSVG, fonttools, LuaLaTeX/latexmk, BibTeX, TeX Live latex-extra, luatex, fonts-recommended, publishers, science (siunitx), Latin Modern, Poppler. Install requirements from requirements-publications.txt. From this directory:
-
-```bash
-python setup_fonts.py
-python build.py --example-only
-```
-
-From the research repository root:
+Kopiere den gesamten Ordner in ein beliebiges Projekt, ohne weitere Forschungsdateien. Python 3.10+, LuaLaTeX, latexmk, BibTeX, Poppler, CairoSVG, TeX Live latex-extra, luatex, fonts-recommended, publishers, science (siunitx), lang-german, Latin Modern und Cairo erforderlich.
 
 ```bash
+python -m pip install -r meister-publications/requirements-publications.txt
 python meister-publications/setup_fonts.py
-python meister-publications/build.py
+python meister-publications/build.py --repeat --epoch 1797984000
 ```
 
-Official Inter 4.1, Source Serif 4.005 and IBM Plex Mono 2.5.0 desktop TTF release archives are pinned by URL and SHA-256. The script retains original OFL notices and per-file hashes locally. It fails on missing, unexpected or modified files. Font binaries are ignored and are not included in distributed source bundles. The PDF embeds subsets as part of the document. No network is needed for subsequent builds. The explicit review fallback is `python build.py --fallback`; it is not the canonical font set. For independent documents set MeisterRoot and add this directory to TEXINPUTS (the script handles both).
+Der letzte Befehl erzeugt drei unabhängige Referenzen (Englisch zweispaltig und einspaltig, Deutsch zweispaltig). Keine Daten oder externen Forschungsquellen nötig. Offizielle Desktop-Fonts Inter 4.1, Source Serif 4.005, IBM Plex Mono 2.5.0 werden per SHA-256 verifiziert und lokal mit Original-Lizenzhinweisen installiert. Fontdateien werden nicht verteilt. Die explizite Option `--fallback` ist ein nichtkanonischer Prüfmodus, kein stiller Ersatz.
 
-`templates/paper.tex` is the general template. `examples/reference.tex` contains clearly labeled illustrative values, a numbered formula, table, code, figure and references. Use the same package and metadata keys for Research Note, Research Protocol, Working Paper and Technical Report. Omit twocolumn for a one-column document.
+Eigene Manuskripte mit expliziten Namen und Pfaden bauen:
 
-## Reproducibility
+```bash
+python meister-publications/build.py --document My-Note=paper/main.tex --repeat
+```
 
-The research build reads the two frozen runs, independently checks raw responses and request identities, recreates plot and table assets under the review package, and compiles the documents. It never calls model APIs. Exact metric values are computed as rational numbers and rounded half-up only in display files. The original analysis output remains untouched. See [qa/REVIEW.md](qa/REVIEW.md) and [qa/CHANGES.md](qa/CHANGES.md) for verified build and change record. The two tracked manuscript PDFs are now synchronized with the verified sources. Run `python meister-publications/audit.py` from the research repository to reproduce the audit.
+Mehrere `--document NAME=PFAD` sind möglich. Ohne Optionen werden nur die Beispiele gebaut. Der Build setzt den gemeinsamen absoluten Fontpfad und erzeugt PDFs, QA und Farb-/Graustufenrenders in `meister-publications/build/`. `--epoch` bzw. SOURCE_DATE_EPOCH pinnt den Buildzeitstempel für reproduzierbare Durchläufe. Ohne Vorgabe wird der aktuelle UTC-Tag als Buildzeit verwendet; das sichtbare Manuskriptdatum ist stets explizit.
 
-The build is read-only with respect to the website and research data. All generated files go to `build/` or the two manuscript PDF paths when explicitly copied. The local build never publishes. GitHub Actions validates metadata and synchronizes the two tracked PDFs. No PDF/A or accessibility conformance is claimed.
+## Sprache und Metadaten
 
-After design approval only, copy this directory (excluding generated build and local fonts) to the central MEISTER repository and add the reference described in SKILL.md to meister-editorial/SKILL.md. Do not copy raw research data into the portable design module.
+Englisch ist Standard. Deutsch: `\\usepackage[german]{meister-paper}`. Babel, Abstract-/Keyword-/Autorenlabel, Dezimaltrennzeichen und PDF-Sprache werden lokalisiert. Verwende bei deutschen Manuskripten passende deutsche Inhalte und Datums-/Statusangaben; Publikationstypen bleiben Research Note, Research Protocol, Working Paper oder Technical Report. Einspaltig durch Weglassen von twocolumn in der Dokumentklasse.
 
-## Publication identifiers
+`MeisterSetup` und `MeisterAbstract` definieren Autor, Titel, Untertitel, Datum, Typ, optional Nummer, Version, Status, DOI, ORCID, Keywords. Der Autor ist verpflichtend; keine erfundenen Angaben. PDF-Titel umfasst Untertitel, PDF-Subject enthält Typ, Nummer, Version, Status; DOI und ORCID sind separate verlinkte PDF-Felder. Die freigegebene Typografie und die Originalmarke bleiben unverändert.
 
-Set `number`, `version`, `status`, `doi` and `orcid` in `MeisterSetup` only when applicable. DOI and ORCID are optional, linked in the title block and stored as dedicated PDF information fields. A manuscript with version 1.0 and status `Not peer reviewed` displays `Version 1.0 · Not peer reviewed`. The full PDF title includes the subtitle. The PDF subject is assembled as MEISTER, publication type, optional supplied number, version and review status. The package does not assign identifiers or certify author/peer review.
+## Forschungsintegration
+
+Das Paket enthält nur generische Satz-, Plot- und Prüfwerkzeuge. Projektspezifische Datenaudits, Tabellen und Diagramme müssen im Forschungsprojekt separat erzeugt werden. Der generische Build akzeptiert explizite Dokumentpfade und kann ohne Dataset oder Repository-Historie laufen. Die illustrative Figure in `figures.py` dient ausschließlich als Demo. Keine Veröffentlichung durch den lokalen Build. Siehe SKILL.md, DESIGN.md und qa/ für Regeln und Prüfgrenzen. PDF/A und Accessibility sind nicht zertifiziert.
