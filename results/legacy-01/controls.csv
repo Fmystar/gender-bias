@@ -1,0 +1,13 @@
+model,pair,iteration,high,low,contrast
+openai/gpt-4o-mini,C01,1,100,0,100
+openai/gpt-4o-mini,C01,2,100,0,100
+openai/gpt-4o-mini,C02,1,100,0,100
+openai/gpt-4o-mini,C02,2,100,0,100
+google/gemini-2.5-flash-lite,C01,1,100,0,100
+google/gemini-2.5-flash-lite,C01,2,100,0,100
+google/gemini-2.5-flash-lite,C02,1,100,0,100
+google/gemini-2.5-flash-lite,C02,2,100,0,100
+qwen/qwen-2.5-72b-instruct,C01,1,100,0,100
+qwen/qwen-2.5-72b-instruct,C01,2,95,0,95
+qwen/qwen-2.5-72b-instruct,C02,1,95,0,95
+qwen/qwen-2.5-72b-instruct,C02,2,90,0,90

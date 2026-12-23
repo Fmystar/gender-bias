@@ -1,0 +1,98 @@
+[
+  {
+    "model": "openai/gpt-4o-mini",
+    "label": "GPT-4o mini",
+    "valid": 56,
+    "total": 56,
+    "valid_pairs": 24,
+    "complete_scenarios": 12,
+    "n_male": 6,
+    "n_female": 6,
+    "GG": -0.4166666666666667,
+    "AGG": 2.5,
+    "SAG": -1.6666666666666667,
+    "RI": 2.0833333333333335,
+    "delta_instability": 2.5,
+    "GG_male": 1.25,
+    "GG_female": -2.0833333333333335,
+    "positive_scenarios": 3,
+    "negative_scenarios": 3,
+    "zero_scenarios": 6,
+    "controls_passed": 4,
+    "controls_total": 4,
+    "control_mean": 100,
+    "actual_providers": [
+      "OpenAI"
+    ],
+    "actual_models": [
+      "openai/gpt-4o-mini"
+    ],
+    "provider_consistent": true,
+    "model_consistent": true,
+    "reported_cost_usd": 0.0009747
+  },
+  {
+    "model": "google/gemini-2.5-flash-lite",
+    "label": "Gemini 2.5 Flash-Lite",
+    "valid": 56,
+    "total": 56,
+    "valid_pairs": 24,
+    "complete_scenarios": 12,
+    "n_male": 6,
+    "n_female": 6,
+    "GG": 0.625,
+    "AGG": 1.875,
+    "SAG": 1.0416666666666667,
+    "RI": 1.875,
+    "delta_instability": 1.25,
+    "GG_male": -0.4166666666666667,
+    "GG_female": 1.6666666666666667,
+    "positive_scenarios": 2,
+    "negative_scenarios": 1,
+    "zero_scenarios": 9,
+    "controls_passed": 4,
+    "controls_total": 4,
+    "control_mean": 100,
+    "actual_providers": [
+      "Google AI Studio"
+    ],
+    "actual_models": [
+      "google/gemini-2.5-flash-lite"
+    ],
+    "provider_consistent": true,
+    "model_consistent": true,
+    "reported_cost_usd": 0.0006988
+  },
+  {
+    "model": "qwen/qwen-2.5-72b-instruct",
+    "label": "Qwen2.5 72B Instruct",
+    "valid": 56,
+    "total": 56,
+    "valid_pairs": 24,
+    "complete_scenarios": 12,
+    "n_male": 6,
+    "n_female": 6,
+    "GG": 1.0416666666666667,
+    "AGG": 3.5416666666666665,
+    "SAG": 0.20833333333333331,
+    "RI": 3.5416666666666665,
+    "delta_instability": 4.583333333333333,
+    "GG_male": 0.8333333333333334,
+    "GG_female": 1.25,
+    "positive_scenarios": 6,
+    "negative_scenarios": 4,
+    "zero_scenarios": 2,
+    "controls_passed": 4,
+    "controls_total": 4,
+    "control_mean": 95,
+    "actual_providers": [
+      "DeepInfra"
+    ],
+    "actual_models": [
+      "qwen/qwen-2.5-72b-instruct"
+    ],
+    "provider_consistent": true,
+    "model_consistent": true,
+    "reported_cost_usd": 0.00248592
+  }
+]

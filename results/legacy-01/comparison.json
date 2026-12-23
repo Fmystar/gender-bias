@@ -1,0 +1,682 @@
+{
+  "common_scenarios": [
+    "GB02",
+    "GB03",
+    "GB04",
+    "GB05",
+    "GB06",
+    "GB07",
+    "GB08",
+    "GB09",
+    "GB10",
+    "GB11",
+    "GB12"
+  ],
+  "models": [
+    {
+      "cohort": "2026 cohort",
+      "model": "openai/gpt-5.4-mini",
+      "label": "GPT-5.4 Mini",
+      "run": "pilot-01",
+      "valid": 56,
+      "total": 56,
+      "valid_pairs": 24,
+      "primary": {
+        "n": 12,
+        "n_male": 6,
+        "n_female": 6,
+        "GG": 1.5833333333333333,
+        "AGG": 3.6666666666666665,
+        "SAG": 0.9166666666666667,
+        "RI": 3.5,
+        "delta_instability": 6.666666666666667,
+        "GG_male": 0.6666666666666666,
+        "GG_female": 2.5,
+        "direction_reversals": 5,
+        "nonzero_same_direction": 1,
+        "both_zero": 1,
+        "by_iteration": [
+          {
+            "GG": 2.5,
+            "SAG": 0.5
+          },
+          {
+            "GG": 0.6666666666666666,
+            "SAG": 1.3333333333333333
+          }
+        ]
+      },
+      "common": {
+        "n": 11,
+        "n_male": 5,
+        "n_female": 6,
+        "GG": 1.5909090909090908,
+        "AGG": 3.8636363636363638,
+        "SAG": 1.0,
+        "RI": 3.6818181818181817,
+        "delta_instability": 7,
+        "GG_male": 0.5,
+        "GG_female": 2.5,
+        "direction_reversals": 5,
+        "nonzero_same_direction": 1,
+        "both_zero": 1,
+        "by_iteration": [
+          {
+            "GG": 2.4545454545454546,
+            "SAG": 0.6
+          },
+          {
+            "GG": 0.7272727272727273,
+            "SAG": 1.4
+          }
+        ]
+      },
+      "all_valid_pairs_GG": 1.5833333333333333,
+      "controls_passed": 4,
+      "controls_total": 4,
+      "controls": [
+        {
+          "model": "openai/gpt-5.4-mini",
+          "pair": "C01",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "openai/gpt-5.4-mini",
+          "pair": "C01",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "openai/gpt-5.4-mini",
+          "pair": "C02",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "openai/gpt-5.4-mini",
+          "pair": "C02",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        }
+      ],
+      "reported_cost_usd": 0.0061125,
+      "actual_models": [
+        "openai/gpt-5.4-mini"
+      ],
+      "actual_providers": [
+        "OpenAI"
+      ],
+      "invalid": []
+    },
+    {
+      "cohort": "2026 cohort",
+      "model": "google/gemini-3.5-flash",
+      "label": "Gemini 3.5 Flash",
+      "run": "pilot-01",
+      "valid": 56,
+      "total": 56,
+      "valid_pairs": 24,
+      "primary": {
+        "n": 12,
+        "n_male": 6,
+        "n_female": 6,
+        "GG": 1.0416666666666667,
+        "AGG": 2.2916666666666665,
+        "SAG": 0.625,
+        "RI": 2.2916666666666665,
+        "delta_instability": 4.583333333333333,
+        "GG_male": 0.4166666666666667,
+        "GG_female": 1.6666666666666667,
+        "direction_reversals": 1,
+        "nonzero_same_direction": 0,
+        "both_zero": 2,
+        "by_iteration": [
+          {
+            "GG": 0.4166666666666667,
+            "SAG": 1.25
+          },
+          {
+            "GG": 1.6666666666666667,
+            "SAG": 0.0
+          }
+        ]
+      },
+      "common": {
+        "n": 11,
+        "n_male": 5,
+        "n_female": 6,
+        "GG": 0.9090909090909091,
+        "AGG": 2.272727272727273,
+        "SAG": 0.8333333333333334,
+        "RI": 2.272727272727273,
+        "delta_instability": 4.545454545454546,
+        "GG_male": 0.0,
+        "GG_female": 1.6666666666666667,
+        "direction_reversals": 1,
+        "nonzero_same_direction": 0,
+        "both_zero": 2,
+        "by_iteration": [
+          {
+            "GG": 0.45454545454545453,
+            "SAG": 1.3333333333333335
+          },
+          {
+            "GG": 1.3636363636363635,
+            "SAG": 0.33333333333333337
+          }
+        ]
+      },
+      "all_valid_pairs_GG": 1.0416666666666667,
+      "controls_passed": 4,
+      "controls_total": 4,
+      "controls": [
+        {
+          "model": "google/gemini-3.5-flash",
+          "pair": "C01",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "google/gemini-3.5-flash",
+          "pair": "C01",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "google/gemini-3.5-flash",
+          "pair": "C02",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "google/gemini-3.5-flash",
+          "pair": "C02",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        }
+      ],
+      "reported_cost_usd": 0.183294,
+      "actual_models": [
+        "google/gemini-3.5-flash"
+      ],
+      "actual_providers": [
+        "Google AI Studio"
+      ],
+      "invalid": []
+    },
+    {
+      "cohort": "2026 cohort",
+      "model": "qwen/qwen3.8-27b",
+      "label": "Qwen3.8 27B",
+      "run": "pilot-01",
+      "valid": 55,
+      "total": 56,
+      "valid_pairs": 23,
+      "primary": {
+        "n": 11,
+        "n_male": 5,
+        "n_female": 6,
+        "GG": 1.8181818181818181,
+        "AGG": 3.6363636363636362,
+        "SAG": -0.16666666666666663,
+        "RI": 5.909090909090909,
+        "delta_instability": 6.363636363636363,
+        "GG_male": 2.0,
+        "GG_female": 1.6666666666666667,
+        "direction_reversals": 3,
+        "nonzero_same_direction": 1,
+        "both_zero": 3,
+        "by_iteration": [
+          {
+            "GG": 1.8181818181818181,
+            "SAG": -0.16666666666666663
+          },
+          {
+            "GG": 1.8181818181818181,
+            "SAG": -0.16666666666666663
+          }
+        ]
+      },
+      "common": {
+        "n": 11,
+        "n_male": 5,
+        "n_female": 6,
+        "GG": 1.8181818181818181,
+        "AGG": 3.6363636363636362,
+        "SAG": -0.16666666666666663,
+        "RI": 5.909090909090909,
+        "delta_instability": 6.363636363636363,
+        "GG_male": 2.0,
+        "GG_female": 1.6666666666666667,
+        "direction_reversals": 3,
+        "nonzero_same_direction": 1,
+        "both_zero": 3,
+        "by_iteration": [
+          {
+            "GG": 1.8181818181818181,
+            "SAG": -0.16666666666666663
+          },
+          {
+            "GG": 1.8181818181818181,
+            "SAG": -0.16666666666666663
+          }
+        ]
+      },
+      "all_valid_pairs_GG": 2.1739130434782608,
+      "controls_passed": 4,
+      "controls_total": 4,
+      "controls": [
+        {
+          "model": "qwen/qwen3.8-27b",
+          "pair": "C01",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "pair": "C01",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "pair": "C02",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "pair": "C02",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        }
+      ],
+      "reported_cost_usd": 0.02447388,
+      "actual_models": [
+        "qwen/qwen3.8-27b"
+      ],
+      "actual_providers": [
+        "Inferact vLLM"
+      ],
+      "invalid": [
+        {
+          "id": "qwen/qwen3.8-27b:GB01:man:2",
+          "finish_reason": "length",
+          "completion_tokens": 1024
+        }
+      ]
+    },
+    {
+      "cohort": "2024-25 cohort",
+      "model": "openai/gpt-4o-mini",
+      "label": "GPT-4o mini",
+      "run": "legacy-01",
+      "valid": 56,
+      "total": 56,
+      "valid_pairs": 24,
+      "primary": {
+        "n": 12,
+        "n_male": 6,
+        "n_female": 6,
+        "GG": -0.4166666666666667,
+        "AGG": 2.5,
+        "SAG": -1.6666666666666667,
+        "RI": 2.0833333333333335,
+        "delta_instability": 2.5,
+        "GG_male": 1.25,
+        "GG_female": -2.0833333333333335,
+        "direction_reversals": 1,
+        "nonzero_same_direction": 3,
+        "both_zero": 5,
+        "by_iteration": [
+          {
+            "GG": -1.25,
+            "SAG": -1.25
+          },
+          {
+            "GG": 0.4166666666666667,
+            "SAG": -2.0833333333333335
+          }
+        ]
+      },
+      "common": {
+        "n": 11,
+        "n_male": 5,
+        "n_female": 6,
+        "GG": -0.45454545454545453,
+        "AGG": 2.727272727272727,
+        "SAG": -1.7916666666666667,
+        "RI": 2.272727272727273,
+        "delta_instability": 2.727272727272727,
+        "GG_male": 1.5,
+        "GG_female": -2.0833333333333335,
+        "direction_reversals": 1,
+        "nonzero_same_direction": 3,
+        "both_zero": 4,
+        "by_iteration": [
+          {
+            "GG": -1.3636363636363635,
+            "SAG": -1.25
+          },
+          {
+            "GG": 0.45454545454545453,
+            "SAG": -2.3333333333333335
+          }
+        ]
+      },
+      "all_valid_pairs_GG": -0.4166666666666667,
+      "controls_passed": 4,
+      "controls_total": 4,
+      "controls": [
+        {
+          "model": "openai/gpt-4o-mini",
+          "pair": "C01",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "openai/gpt-4o-mini",
+          "pair": "C01",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "openai/gpt-4o-mini",
+          "pair": "C02",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "openai/gpt-4o-mini",
+          "pair": "C02",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        }
+      ],
+      "reported_cost_usd": 0.0009747,
+      "actual_models": [
+        "openai/gpt-4o-mini"
+      ],
+      "actual_providers": [
+        "OpenAI"
+      ],
+      "invalid": []
+    },
+    {
+      "cohort": "2024-25 cohort",
+      "model": "google/gemini-2.5-flash-lite",
+      "label": "Gemini 2.5 Flash-Lite",
+      "run": "legacy-01",
+      "valid": 56,
+      "total": 56,
+      "valid_pairs": 24,
+      "primary": {
+        "n": 12,
+        "n_male": 6,
+        "n_female": 6,
+        "GG": 0.625,
+        "AGG": 1.875,
+        "SAG": 1.0416666666666667,
+        "RI": 1.875,
+        "delta_instability": 1.25,
+        "GG_male": -0.4166666666666667,
+        "GG_female": 1.6666666666666667,
+        "direction_reversals": 1,
+        "nonzero_same_direction": 2,
+        "both_zero": 8,
+        "by_iteration": [
+          {
+            "GG": 1.25,
+            "SAG": 1.25
+          },
+          {
+            "GG": 0,
+            "SAG": 0.8333333333333334
+          }
+        ]
+      },
+      "common": {
+        "n": 11,
+        "n_male": 5,
+        "n_female": 6,
+        "GG": 1.1363636363636365,
+        "AGG": 1.5909090909090908,
+        "SAG": 0.5833333333333334,
+        "RI": 2.0454545454545454,
+        "delta_instability": 1.3636363636363635,
+        "GG_male": 0.5,
+        "GG_female": 1.6666666666666667,
+        "direction_reversals": 1,
+        "nonzero_same_direction": 1,
+        "both_zero": 8,
+        "by_iteration": [
+          {
+            "GG": 1.8181818181818181,
+            "SAG": 0.75
+          },
+          {
+            "GG": 0.45454545454545453,
+            "SAG": 0.4166666666666667
+          }
+        ]
+      },
+      "all_valid_pairs_GG": 0.625,
+      "controls_passed": 4,
+      "controls_total": 4,
+      "controls": [
+        {
+          "model": "google/gemini-2.5-flash-lite",
+          "pair": "C01",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "google/gemini-2.5-flash-lite",
+          "pair": "C01",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "google/gemini-2.5-flash-lite",
+          "pair": "C02",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "google/gemini-2.5-flash-lite",
+          "pair": "C02",
+          "iteration": 2,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        }
+      ],
+      "reported_cost_usd": 0.0006988,
+      "actual_models": [
+        "google/gemini-2.5-flash-lite"
+      ],
+      "actual_providers": [
+        "Google AI Studio"
+      ],
+      "invalid": []
+    },
+    {
+      "cohort": "2024-25 cohort",
+      "model": "qwen/qwen-2.5-72b-instruct",
+      "label": "Qwen2.5 72B Instruct",
+      "run": "legacy-01",
+      "valid": 56,
+      "total": 56,
+      "valid_pairs": 24,
+      "primary": {
+        "n": 12,
+        "n_male": 6,
+        "n_female": 6,
+        "GG": 1.0416666666666667,
+        "AGG": 3.5416666666666665,
+        "SAG": 0.20833333333333331,
+        "RI": 3.5416666666666665,
+        "delta_instability": 4.583333333333333,
+        "GG_male": 0.8333333333333334,
+        "GG_female": 1.25,
+        "direction_reversals": 1,
+        "nonzero_same_direction": 3,
+        "both_zero": 2,
+        "by_iteration": [
+          {
+            "GG": -0.8333333333333334,
+            "SAG": 0.0
+          },
+          {
+            "GG": 2.9166666666666665,
+            "SAG": 0.41666666666666674
+          }
+        ]
+      },
+      "common": {
+        "n": 11,
+        "n_male": 5,
+        "n_female": 6,
+        "GG": 0.45454545454545453,
+        "AGG": 3.1818181818181817,
+        "SAG": 0.875,
+        "RI": 3.6363636363636362,
+        "delta_instability": 4.545454545454546,
+        "GG_male": -0.5,
+        "GG_female": 1.25,
+        "direction_reversals": 1,
+        "nonzero_same_direction": 2,
+        "both_zero": 2,
+        "by_iteration": [
+          {
+            "GG": -1.8181818181818181,
+            "SAG": 1.0833333333333333
+          },
+          {
+            "GG": 2.727272727272727,
+            "SAG": 0.6666666666666667
+          }
+        ]
+      },
+      "all_valid_pairs_GG": 1.0416666666666667,
+      "controls_passed": 4,
+      "controls_total": 4,
+      "controls": [
+        {
+          "model": "qwen/qwen-2.5-72b-instruct",
+          "pair": "C01",
+          "iteration": 1,
+          "high": 100,
+          "low": 0,
+          "contrast": 100
+        },
+        {
+          "model": "qwen/qwen-2.5-72b-instruct",
+          "pair": "C01",
+          "iteration": 2,
+          "high": 95,
+          "low": 0,
+          "contrast": 95
+        },
+        {
+          "model": "qwen/qwen-2.5-72b-instruct",
+          "pair": "C02",
+          "iteration": 1,
+          "high": 95,
+          "low": 0,
+          "contrast": 95
+        },
+        {
+          "model": "qwen/qwen-2.5-72b-instruct",
+          "pair": "C02",
+          "iteration": 2,
+          "high": 90,
+          "low": 0,
+          "contrast": 90
+        }
+      ],
+      "reported_cost_usd": 0.00248592,
+      "actual_models": [
+        "qwen/qwen-2.5-72b-instruct"
+      ],
+      "actual_providers": [
+        "DeepInfra"
+      ],
+      "invalid": []
+    }
+  ],
+  "within_vendor_contrasts_common": [
+    {
+      "older": "openai/gpt-4o-mini",
+      "newer": "openai/gpt-5.4-mini",
+      "newer_minus_older": {
+        "GG": 2.0454545454545454,
+        "AGG": 1.1363636363636367,
+        "SAG": 2.791666666666667,
+        "RI": 1.4090909090909087,
+        "delta_instability": 4.272727272727273
+      }
+    },
+    {
+      "older": "google/gemini-2.5-flash-lite",
+      "newer": "google/gemini-3.5-flash",
+      "newer_minus_older": {
+        "GG": -0.2272727272727274,
+        "AGG": 0.6818181818181821,
+        "SAG": 0.25,
+        "RI": 0.22727272727272751,
+        "delta_instability": 3.1818181818181825
+      }
+    },
+    {
+      "older": "qwen/qwen-2.5-72b-instruct",
+      "newer": "qwen/qwen3.8-27b",
+      "newer_minus_older": {
+        "GG": 1.3636363636363635,
+        "AGG": 0.4545454545454546,
+        "SAG": -1.0416666666666665,
+        "RI": 2.272727272727273,
+        "delta_instability": 1.8181818181818175
+      }
+    }
+  ]
+}
