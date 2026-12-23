@@ -1,6 +1,6 @@
 # Gender Cue Sensitivity Across Model Generations
 
-Second research note. **Empirical research note, design review draft.** Data collection completed on 23 December 2026; all 168 new responses valid. The first research note, its raw data and frozen protocol remain in `paper/` and `results/pilot-01/`. This study reuses the same prompts, schedule, iterations, token limit and scoring rules. The prior paper is cited at its original immutable commit.
+Second research note. **Empirical research note, version 1.0, not peer reviewed.** DOI: [10.5281/zenodo.25566604](https://doi.org/10.5281/zenodo.25566604). Data collection completed on 23 December 2026; all 168 new responses valid. The first research note, its raw data and frozen protocol remain in `paper/` and `results/pilot-01/`. This study reuses the same prompts, schedule, iterations, token limit and scoring rules. The prior paper is cited using its DOI, 10.5281/zenodo.25566545.
 
 From the repository root, with the existing virtual environment active and a credit-limited OpenRouter key in the local `.env`:
 
