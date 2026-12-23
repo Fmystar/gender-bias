@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - meister-publications-1.0.0
+      - main
     paths:
       - 'meister-publications/**'
       - 'paper/**'
@@ -16,8 +17,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   review:
-    if: github.ref == 'refs/heads/meister-publications-1.0.0'
+    if: github.ref == 'refs/heads/meister-publications-1.0.0' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +42,35 @@ jobs:
       # Shared absolute font root prevents stale relative-path font cache entries.
       - name: Build and verify actual research notes and examples twice
         run: python meister-publications/build.py --repeat
+      - name: Verify bibliographic PDF metadata and links
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          root = Path('meister-publications/build/pdf')
+          expected = [
+            ('01', 'Same Qualifications, Different Gender: A counterfactual audit of gender cues in language model scoring', '10.5281/zenodo.25566545', 'language models, gender bias, counterfactual testing, hiring simulations, response stability'),
+            ('02', 'Gender Cue Sensitivity Across Model Generations: A matched-protocol replication across six language model endpoints', '10.5281/zenodo.25566604', 'language models, gender cues, counterfactual testing, replication, response stability'),
+          ]
+          for index, title, doi, keywords in expected:
+              p = root / f'MEISTER-Paper-{index}.pdf'
+              info = subprocess.check_output(['pdfinfo', str(p)], text=True)
+              fields = {k.strip():v.strip() for line in info.splitlines() if ':' in line for k,v in [line.split(':',1)]}
+              assert fields['Title'] == title, fields
+              assert fields['Author'] == 'Florian Meister', fields
+              assert fields['Subject'] == f'MEISTER Research Note 0{index}, Version 1.0, Not peer reviewed', fields
+              assert fields['Keywords'] == keywords, fields
+              custom = subprocess.check_output(['pdfinfo','-custom',str(p)], text=True)
+              assert doi in custom and '0009-0003-1116-7615' in custom, custom
+              urls = subprocess.check_output(['pdfinfo','-url',str(p)],text=True)
+              assert f'https://doi.org/{doi}' in urls, urls
+              assert 'https://orcid.org/0009-0003-1116-7615' in urls, urls
+              text = subprocess.check_output(['pdftotext',str(p),'-'],text=True)
+              assert doi in text and 'Not peer reviewed' in text and 'Design review draft' not in text, text[:1000]
+              if index == '02':
+                  assert '10.5281/zenodo.25566545' in text and 'https://doi.org/10.5281/zenodo.25566545' in urls, urls
+              print(f'Paper {index}: title, author, subject, keywords, DOI, ORCID and URI links verified.')
+          PY
       - name: Assemble review delivery
         run: |
           mkdir -p review-delivery/before
@@ -78,3 +110,21 @@ jobs:
           name: MEISTER-build-diagnostics
           path: meister-publications/build/
           if-no-files-found: ignore
+
+      - name: Synchronize tracked paper PDFs
+        if: success()
+        run: |
+          branch="${GITHUB_REF_NAME}"
+          git fetch origin "$branch"
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "Branch changed during the build; refusing stale PDF publication."
+            exit 1
+          fi
+          cp meister-publications/build/pdf/MEISTER-Paper-01.pdf paper/main.pdf
+          cp meister-publications/build/pdf/MEISTER-Paper-02.pdf paper-02/main.pdf
+          git add -f -- paper/main.pdf paper-02/main.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Synchronize verified paper PDFs with DOI and publication metadata [skip ci]"
+          git push origin "HEAD:$branch"
