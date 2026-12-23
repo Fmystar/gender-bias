@@ -1,0 +1,56 @@
+% Copy to a project directory and set MeisterRoot accordingly.
+% This file is an editable TEMPLATE. Replace placeholders before release.
+\documentclass[11pt,a4paper,twocolumn]{article}
+\newcommand{\MeisterRoot}{..}
+\usepackage{meister-paper}
+\MeisterSetup{
+ title={Title of the manuscript},
+ subtitle={Optional subtitle},
+ type={Research Note},date={Actual manuscript date},status={Draft},
+ author={Author name},
+ % Optional: doi={actual DOI},orcid={actual ORCID identifier},
+ running-title={SHORT TITLE},
+ keywords={keyword, another keyword}
+}
+\MeisterAbstract{Summarize the question, method, actual observations and scope. For a protocol, describe the planned method without empirical claims.}
+\begin{document}
+\MakeMeisterTitle
+\section{Introduction}
+State the research question and cite verified literature.
+\section{Method}
+Describe the data, design, exclusions, procedure and measures.
+\begin{equation}
+ \bar{x}=\frac{1}{n}\sum_{i=1}^{n} x_i .
+\end{equation}
+\section{Results}
+Report actual values, units, sample sizes and missingness. Include Booktabs tables and data-derived vector figures. Omit empirical results for a protocol.
+\begin{table}[htbp]\centering\MeisterTableFont
+\caption{Illustrative table structure only. No research observations.}
+\begin{tabular}{@{}l S[table-format=1.2]@{}}\toprule
+Label & {Value (units)}\\\midrule
+Placeholder & {--}\\\bottomrule
+\end{tabular}
+\end{table}
+% To include the generated example, use the actual path and declare it illustrative.
+% \begin{figure}[htbp]\centering
+% \includegraphics[width=\columnwidth]{../build/figures/example-figure.pdf}
+% \caption{Illustrative values only, not research observations.}
+% \end{figure}
+\subsection{Reproducible code}
+{\small
+\begin{verbatim}
+# Illustrative calculation only
+values = [1, 2, 3]
+mean = sum(values) / len(values)
+\end{verbatim}
+}
+\section{Discussion}
+Interpret the evidence within its limitations.
+\section{Conclusion}
+Answer the research question without exceeding the evidence.
+\section*{Data and code availability}
+Supply actual links, access conditions and provenance.
+% \bibliographystyle{IEEEtran}
+% \MeisterBalance
+% \bibliography{references}
+\end{document}

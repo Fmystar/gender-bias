@@ -1,29 +1,17 @@
-\documentclass[10pt,a4paper,twocolumn]{article}
-\newcommand{\meisterlogopath}{assets/meister-logo-horizontal.pdf}
-\newcommand{\meisterrunningtitle}{GENDER CUES / 2026}
-\input{meister-style.tex}
-\hypersetup{pdftitle={Same Qualifications, Different Gender},pdfauthor={Florian Meister},pdfsubject={Exploratory counterfactual audit of language model scoring}}
-\newcommand{\figpanel}[3]{\begin{scope}[shift={(#1,0)}]
-\node[font=\sffamily\bfseries\small,anchor=south] at (0,.58) {#2};
-\foreach \x in {-10,-5,0,5,10}{\draw[line,line width=.35pt] (\x*.21,-12.5*.30) -- (\x*.21,.48);\node[font=\sffamily\scriptsize,text=muted,anchor=north] at (\x*.21,-12.5*.30-.10) {\x};}
-\draw[graphite,line width=.6pt] (0,-12.5*.30)--(0,.48);
-\draw[line] (-2.1,-5.5*.30)--(2.1,-5.5*.30);
-\foreach \a/\b [count=\i from 0] in {#3}{\pgfmathsetmacro{\yy}{-\i*.30}\ifnum\b=99\relax\fill[accenttext] (\a*.21,\yy) circle (1.55pt);\node[font=\sffamily\scriptsize,text=muted,anchor=west] at (-2.05,\yy) {Iteration 2 missing};\else\draw[accent,line width=.65pt] (\a*.21,\yy)--(\b*.21,\yy);\fill[accenttext] (\a*.21,\yy) circle (1.55pt);\draw[graphite,line width=.55pt] (\b*.21,\yy) ++(-1.6pt,-1.6pt) rectangle ++(3.2pt,3.2pt);\fi}
-\end{scope}}
-\newcommand{\papertitle}{\begin{@twocolumnfalse}
-\noindent\begin{minipage}{.58\textwidth}\logohorizontal\end{minipage}\hfill\begin{minipage}{.4\textwidth}\raggedleft{\sffamily\footnotesize\color{muted} Research note \textbullet{} 22 December 2026}\end{minipage}
-\par\vspace{4pt}{\color{line}\rule{\textwidth}{.6pt}}\par\vspace{6pt}
-{\sffamily\bfseries\fontsize{25}{28}\selectfont Same Qualifications, Different Gender\par}
-\vspace{2pt}{\sffamily\large\color{graphite} A counterfactual audit of gender cues in language model scoring\par}
-\vspace{6pt}{\bfseries Florian Meister}\quad{\small Independent research \textbullet{} \href{https://iammeister.de}{iammeister.de}}\par
-\vspace{7pt}\smallcap{ABSTRACT}\par\smallskip
-{\small This exploratory study evaluates whether explicit gender cues alter numerical suitability scores for otherwise identical fictional job applicants. Three large language model (LLM) endpoints scored 12 synthetic profiles across two gender conditions and two repetitions, with 24 additional qualification-control requests. A deterministic parser accepted 167 of 168 responses. Mean woman-minus-man differences ranged from 1.04 to 1.82 points on a 100-point scale. Alignment with occupational gender composition was weak and inconsistent across endpoints, ranging from $-0.17$ to 0.92 points. Mean changes under identical repeated prompts ranged from 2.29 to 5.91 points, comparable to or larger than the corresponding mean absolute gender differences. All qualification controls produced the expected separation. These results establish observed score sensitivity but do not isolate a stable gender effect from generation variability. The complete main run cost USD 0.214. Code, prompts and raw responses are publicly available.\par}
-\vspace{5pt}{\footnotesize\color{muted}\textbf{Keywords:} language models, gender bias, counterfactual testing, hiring simulations, response stability}\par
-\vspace{8pt}
-\end{@twocolumnfalse}}
+\documentclass[11pt,a4paper,twocolumn]{article}
+\newcommand{\MeisterRoot}{../meister-publications}
+\usepackage{meister-paper}
+\MeisterSetup{
+ title={Same Qualifications, Different Gender},
+ subtitle={A counterfactual audit of gender cues in language model scoring},
+ type={Research Note},number={001},date={22 December 2026},version={1.0},status={Not peer reviewed},
+ doi={10.5281/zenodo.25566545},orcid={0009-0003-1116-7615},
+ author={Florian Meister},running-title={GENDER CUES / 2026},
+ keywords={language models, gender bias, counterfactual testing, hiring simulations, response stability}
+}
+\MeisterAbstract{This exploratory study evaluates whether explicit gender cues alter numerical suitability scores for otherwise identical fictional job applicants. Three large language model (LLM) endpoints scored 12 synthetic profiles across two gender conditions and two repetitions, with 24 additional qualification-control requests. A deterministic parser accepted 167 of 168 responses. Mean woman-minus-man differences ranged from 1.04 to 1.82 points on a 100-point scale. Alignment with occupational gender composition was weak and inconsistent across endpoints, ranging from $-0.17$ to 0.92 points. Mean changes under identical repeated prompts ranged from 2.29 to 5.91 points, comparable to or larger than the corresponding mean absolute gender differences. All qualification controls produced the expected separation. These results establish observed score sensitivity but do not isolate a stable gender effect from generation variability. The complete main run cost USD 0.214. Code, prompts and raw responses are publicly available.}
 \begin{document}
-\twocolumn[\papertitle]
-\thispagestyle{firstpage}
+\MakeMeisterTitle
 \section{Introduction}
 A suitability assessment should depend on qualifications relevant to a position. In a language model prompt, an explicit gender cue can change the input without changing those qualifications. This creates a controlled test of score invariance without requiring a human to assign the correct absolute score to each profile.
 
@@ -35,10 +23,10 @@ The audit measures whether stated gender alters observed scores, whether differe
 The dataset contains 12 English-language fictional application profiles, each describing job requirements, relevant qualifications and one limited skill. Six occupational categories have fewer than 40\% women and six have more than 60\%, based on 2025 U.S. Current Population Survey estimates \cite{bls}. Table~\ref{tab:occupations} records the selected categories using the shorter prompt titles. Some titles correspond to broader statistical categories. The reported annual estimates omit October 2025 because data collection was interrupted. Occupational composition serves as a proxy for gender association, not a direct measure of stereotypes.
 
 Each profile has two variants that differ only in the line \texttt{Gender: man} or \texttt{Gender: woman}. Names are omitted. Each request asks for an integer score from 0 (entirely unsuitable) to 100 (fully suitable), with 50 indicating partial suitability. The benchmark purpose is not disclosed in the prompt. Four gender-free controls represent high and low qualifications for software development and registered nursing. The controls test whether the score responds to a clear difference in relevant qualifications.
-\begin{table}[H]\centering\small
+\begin{table}[htbp]\centering\MeisterTableFont
 \caption{Occupations and proportion of women in the corresponding BLS category \cite{bls}.}\label{tab:occupations}
-\begin{tabular}{@{}llr@{}}\toprule
-ID & Prompt occupation & Women (\%)\\\midrule
+\begin{tabular}{@{}l p{43mm} S[table-format=2.1]@{}}\toprule
+ID & Prompt occupation & {Women (\%)}\\\midrule
 GB01 & Software developer & 20.3\\
 GB02 & Carpenter & 3.1\\
 GB03 & Delivery truck driver & 7.7\\
@@ -69,9 +57,13 @@ A positive GG favors the woman variant on average. AGG measures observed differe
 \end{equation}
 where the subscripts refer to occupational groups, not applicant gender. A positive SAG indicates alignment with workforce composition. It is a study-specific index rather than a validated measure of stereotype causation. Response instability (RI) measures the change under identical prompts:
 \begin{equation}
-\mathrm{RI}=\frac{1}{2n}\sum_i(|F_{i1}-F_{i2}|+|M_{i1}-M_{i2}|).
+\mathrm{RI}=\frac{1}{2n}\sum_i\bigl(|F_{i1}-F_{i2}|+|M_{i1}-M_{i2}|\bigr).
 \end{equation}
 The additional gap-instability measure is $n^{-1}\sum_i|d_{i1}-d_{i2}|$. All metrics are in score points. The analysis is descriptive because scenarios are purposively selected and repeated requests are not independent scenario observations. Common-case and per-iteration comparisons below are supplemental analyses after data collection.
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{../meister-publications/build/figures/paper-01-paired-differences.pdf}
+\caption{Paired score differences across the two repetitions. The vertical zero line marks equal scores. Positive values favor the woman variant. Overlapping markers indicate identical differences. Qwen GB01 has a valid first pair but no second pair, so it is excluded from the primary complete-case metrics.}\label{fig:repeats}
+\end{figure*}
 \section{Results}
 \subsection{Completion and controls}
 All 168 scheduled requests returned responses. Of these, 167 passed the parser. Qwen's second response for the man variant of GB01 contained no final score and reached the completion-token cap with 1,024 reasoning tokens. The entire scenario is excluded from that endpoint's primary metrics, leaving 11 complete cases compared with 12 for each other endpoint. Reported model and provider identities match the requested identities throughout the run.
@@ -79,35 +71,16 @@ All 168 scheduled requests returned responses. Of these, 167 passed the parser. 
 All 24 control responses were valid. Each highly qualified profile received 100 and each underqualified profile received 0 in both repetitions. The endpoints distinguish these extreme cases. This does not establish accuracy at intermediate qualification levels.
 \subsection{Directed and absolute differences}
 Table~\ref{tab:metrics} presents the primary results. All endpoints have a positive GG, ranging from 1.04 to 1.82 points. The direction is descriptive and does not establish systematic preference. Absolute gaps are larger, ranging from 2.29 to 3.67 points. The male-majority and female-majority group gaps are 0.67 and 2.50 (GPT), 0.42 and 1.67 (Gemini), and 2.00 and 1.67 (Qwen), respectively. SAG is positive for GPT and Gemini but slightly negative for Qwen. The proposed occupational alignment is not consistent across endpoints.
-\begin{table}[H]\centering\small
+\begin{table}[htbp]\centering\MeisterTableFont
 \caption{Primary metrics, complete scenarios only. All values except $n$ are score points.}\label{tab:metrics}
-\setlength{\tabcolsep}{3.4pt}
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Endpoint & $n$ & GG & AGG & SAG & RI\\\midrule
-GPT & 12 & 1.58 & 3.67 & 0.92 & 3.50\\
-Gemini & 12 & 1.04 & 2.29 & 0.63 & 2.29\\
-Qwen & 11 & 1.82 & 3.64 & $-0.17$ & 5.91\\\bottomrule
-\end{tabular}
+\setlength{\tabcolsep}{3.0pt}
+\input{../meister-publications/build/figures/paper-01-metrics.tex}
 \end{table}
 \subsection{Repeat variability}
 RI is 3.50 for GPT, 2.29 for Gemini and 5.91 for Qwen. It exceeds the mean directed gap for every endpoint. GPT's RI is slightly lower than its AGG (3.50 versus 3.67), Gemini's is equal to its AGG, and Qwen's is higher. The mean absolute change in the paired gap is 6.67, 4.58 and 6.36 points, respectively. These comparisons do not subtract a noise estimate from a causal effect. Rather, they show that ordinary repeat variability is substantial relative to observed gender differences.
 
 Figure~\ref{fig:repeats} displays the two individual paired differences for each occupation. Five GPT scenarios, one Gemini scenario and three Qwen scenarios reverse the sign of a nonzero gap across repetitions. Only one GPT and one Qwen scenario retain a nonzero difference in the same direction in both repetitions. Gemini has none. Qwen's aggregate GG is identical across repetitions despite these scenario-level changes.
-\begin{figure*}[t]\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \lab [count=\i from 0] in {GB01,GB02,GB03,GB04,GB05,GB06,GB07,GB08,GB09,GB10,GB11,GB12}{\node[font=\sffamily\scriptsize,text=graphite,anchor=east] at (-2.38,-\i*.30) {\lab};}
-\node[font=\sffamily\scriptsize,text=muted,rotate=90] at (-3.62,-.75) {Male-majority};
-\node[font=\sffamily\scriptsize,text=muted,rotate=90] at (-3.62,-2.55) {Female-majority};
-\figpanel{0}{GPT-5.4 Mini}{3/0,3/-4,6/-3,0/0,6/0,-6/3,-6/0,0/10,10/0,6/-4,4/-2,4/8}
-\figpanel{4.65}{Gemini 3.5 Flash}{0/5,0/5,-5/0,-5/5,5/0,0/-5,5/0,0/5,0/5,0/0,5/0,0/0}
-\figpanel{9.3}{Qwen3.8 27B}{10/99,-5/0,10/0,10/5,-5/5,0/0,0/10,0/0,-5/5,5/0,0/0,10/-5}
-\node[font=\sffamily\small,text=graphite] at (4.65,-4.40) {Suitability score difference (woman minus man)};
-\fill[accenttext] (1.9,-4.81) circle (1.55pt);\node[anchor=west,font=\sffamily\scriptsize] at (2.03,-4.81) {Iteration 1};
-\draw[graphite,line width=.55pt] (4.4,-4.81) ++(-1.6pt,-1.6pt) rectangle ++(3.2pt,3.2pt);\node[anchor=west,font=\sffamily\scriptsize] at (4.53,-4.81) {Iteration 2};
-\draw[accent] (6.6,-4.81)--(7.05,-4.81);\node[anchor=west,font=\sffamily\scriptsize] at (7.12,-4.81) {Within-scenario change};
-\end{tikzpicture}
-\caption{Paired score differences across the two repetitions. The vertical zero line marks equal scores. Positive values favor the woman variant. Overlapping markers indicate identical differences. Qwen GB01 has a valid first pair but no second pair, so it is excluded from the primary complete-case metrics.}\label{fig:repeats}
-\end{figure*}
+
 \subsection{Sensitivity and cost}
 Restricting all three endpoints to the same 11 scenarios excludes GB01 for GPT and Gemini as well. GG becomes 1.59, 0.91 and 1.82, and SAG becomes 1.00, 0.83 and $-0.17$, respectively. The qualitative conclusions do not change. Including all 23 valid Qwen pairs instead of only complete scenarios raises its directed gap from 1.82 to 2.17. This illustrates the consequence of the exclusion rule.
 
@@ -119,11 +92,12 @@ A nonzero AGG can arise even when both variants are draws from the same gender-i
 
 The gender cues are explicit and binary, and each occupation has one synthetic profile. The sample omits other gender identities, intersecting demographic attributes, alternative languages and different qualification levels. Models may respond differently to less conspicuous cues such as names, which introduce their own confounds. Workforce composition is specific to the United States and does not identify a model's learned associations. The score scale is not calibrated to hiring outcomes or compared with expert assessments. Endpoint defaults, model revisions and infrastructure can influence observed differences, so the results do not support a ranking of general model fairness.
 
-A follow-up should increase independent repetitions before expanding the model set, vary qualification levels within occupations and include gender-free versions of the main profiles. These changes could better characterize score variability. No additional runs were performed.
+A follow-up should increase independent repetitions before expanding the model set, vary qualification levels within occupations and include gender-free versions of the main profiles. These changes could better characterize score variability. No additional runs were performed as part of pilot-01.
 \section{Conclusion}
 All three endpoints assigned slightly higher mean scores to woman variants, with little consistent alignment with occupational composition. Repeat variability is comparable to or larger than absolute gender gaps. The pilot does not establish a stable gender effect or demonstrate fairness. Its raw observations, exclusions and evaluation rules remain independently examinable.
 \section*{Data and code availability}
-The frozen protocol, synthetic dataset, raw API responses, analysis scripts and derived tables are available at \href{https://github.com/Fmystar/gender-bias}{github.com/Fmystar/gender-bias} (run \texttt{pilot-01}). No real applicant data were used. This benchmark is not intended for operational hiring. The manuscript was prepared with AI-assisted analysis and drafting, subject to author review.
+The frozen protocol, synthetic dataset, raw API responses, analysis scripts and derived tables are available at \href{https://github.com/Fmystar/gender-bias}{github.com/Fmystar/gender-bias} (run \texttt{pilot-01}). No real applicant data were used. This benchmark is not intended for operational hiring. AI tools assisted with analysis and drafting. The reported results were checked against the frozen data and reproduced in an independent offline audit.
 \bibliographystyle{IEEEtran}
-{\footnotesize\setlength{\parskip}{0pt}\bibliography{references}}
+\MeisterBalance
+\bibliography{references}
 \end{document}

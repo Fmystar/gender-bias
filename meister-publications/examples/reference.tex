@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\newcommand{\MeisterRoot}{..}
+\usepackage{meister-paper}
+\MeisterSetup{
+ title={A Reference Document for Reproducible Scientific Publications},
+ subtitle={A typesetting example with explicitly illustrative data},
+ type={Technical Report},date={23 December 2026},status={Template demonstration},
+ version={1.0.0},author={MEISTER Editorial},
+ running-title={PUBLICATION SYSTEM REFERENCE},
+ keywords={typesetting, reproducibility, illustrative data}
+}
+\MeisterAbstract{This reference document demonstrates the MEISTER publication package. The numerical values and figure are deliberately constructed examples and are not research observations. The document exercises the publication head, two-column layout, mathematical notation, technical identifiers, tabular alignment, vector graphics and linked bibliography. The same source can be built in a single-column mode.}
+\begin{document}
+\MakeMeisterTitle
+\section{Scope}
+The reference document illustrates a compact scientific layout. It makes no empirical claims. Its table, figure and mathematical expression use a small constructed sequence. The formula is a mathematical definition rather than an estimate from a real study. The publication type and document status are set independently. Version 1.0.0 refers to this example and the package release.
+\section{Notation and tables}
+The mean of a sequence with \(n\) elements is
+\begin{equation}
+  \bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
+  \label{eq:mean}
+\end{equation}
+Equation~\ref{eq:mean} is numbered automatically. The table uses decimal alignment, two decimal places and Booktabs rules. The value 0.00 is distinct from a missing entry.
+\begin{table}[htbp]\centering\MeisterTableFont
+\caption{Constructed values for typesetting demonstration. No measurements.}\label{tab:demo}
+\begin{tabular}{@{}l S[table-format=1.2] S[table-format=1.2]@{}}\toprule
+Step & {Series A} & {Series B}\\\midrule
+0 & 0.00 & 0.00\\
+1 & 2.00 & 1.00\\
+2 & 3.00 & 2.00\\
+3 & 4.00 & 4.00\\
+Not defined & {--} & {--}\\\bottomrule
+\end{tabular}
+\end{table}
+\section{Figure and source}
+Figure~\ref{fig:example} represents the values in Table~\ref{tab:demo}. Different markers and line styles preserve the distinction in grayscale. The axis labels identify the illustrative units. No confidence interval is shown.
+\begin{figure}[htbp]\centering
+\includegraphics[width=81mm]{../build/figures/example-figure.pdf}
+\caption{Constructed illustrative sequences, not research observations.}\label{fig:example}
+\end{figure}
+\section{Technical notation}
+The identifier \MeisterCode{run-001} and the code below demonstrate monospaced text. The snippet computes the mean of the constructed first series and does not access any external service.
+{\small
+\begin{verbatim}
+values = [0, 2, 3, 4]
+mean = sum(values) / len(values)
+\end{verbatim}
+}
+The resulting mean is 2.25 illustrative units. Real analyses must state their input data and report limitations. The Booktabs manual \cite{booktabs} is cited here solely to demonstrate the bibliography mechanism. The LaTeX Project documentation \cite{latex} is an additional reference.
+\section*{Data and code availability}
+The constructed values are included in this source and in the example figure generator. No external research dataset exists.
+\bibliographystyle{IEEEtran}
+\MeisterBalance
+\bibliography{references}
+\end{document}

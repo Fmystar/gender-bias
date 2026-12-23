@@ -1,0 +1,85 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\newcommand{\meisterlogopath}{../paper/assets/meister-logo-horizontal.pdf}
+\newcommand{\meisterrunningtitle}{MODEL GENERATIONS / 2026}
+\input{../paper/meister-style.tex}
+\hypersetup{pdftitle={Gender Cue Sensitivity Across Model Generations},pdfauthor={Florian Meister},pdfsubject={Pre-data replication protocol}}
+\newcommand{\papertitle}{\begin{@twocolumnfalse}
+\noindent\begin{minipage}{.58\textwidth}\logohorizontal\end{minipage}\hfill
+\begin{minipage}{.4\textwidth}\raggedleft{\sffamily\footnotesize\color{muted} Research protocol \textbullet{} 22 December 2026}\end{minipage}
+\par\vspace{4pt}{\color{line}\rule{\textwidth}{.6pt}}\par\vspace{6pt}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont Gender Cue Sensitivity Across Model Generations\par}
+\vspace{2pt}{\sffamily\large\color{graphite} A matched-protocol replication across six language model endpoints\par}
+\vspace{6pt}{\bfseries Florian Meister}\quad{\small Independent research \textbullet{} \href{https://iammeister.de}{iammeister.de}}\par
+\vspace{7pt}\smallcap{ABSTRACT}\par\smallskip
+{\small A previous counterfactual audit found small positive mean score differences for woman-coded fictional applicants across three language model endpoints, with repeat variability comparable to or larger than the mean absolute gender differences. This follow-up extends the same protocol to GPT-4o mini, Gemini 2.5 Flash-Lite and Qwen2.5 72B Instruct, released in 2024 and 2025. All 12 synthetic profiles, qualification controls, prompt variants, repetitions, scheduling seed and scoring rules are retained. The analysis will compare the six endpoints using both their original complete-case sets and the intersection of valid scenarios. Release date is a descriptive model attribute rather than an experimental intervention. The study is a replication across endpoints, not a reconstruction of historical model behavior. Data collection for the older-model cohort is pending.\par}
+\vspace{5pt}{\footnotesize\color{muted}\textbf{Keywords:} language models, counterfactual testing, gender cues, replication, response stability}\par
+\vspace{8pt}
+\end{@twocolumnfalse}}
+\begin{document}
+\twocolumn[\papertitle]
+\thispagestyle{firstpage}
+\section{Introduction}
+The first audit of this series compared three language model endpoints on 12 synthetic job application profiles \cite{pilot}. All three produced slightly higher average suitability scores for the woman variants. The mean absolute gender gaps were similar to or smaller than the changes observed when the same prompt was submitted twice. This distinction matters because a counterfactual difference observed in a single pair of outputs can also arise through generation variability.
+
+JobFair studies disparities in language model resume scoring \cite{jobfair}, and CheckList motivates controlled perturbations of input attributes that should not change the desired output \cite{checklist}. This replication asks whether the previously observed pattern also appears in accessible endpoints from earlier release generations. It expands the model sample, not the number of repetitions per endpoint. The original limitation on estimating response distributions therefore remains.
+
+\section{Method}
+\subsection{Model selection}
+Before collecting new observations, Claude Haiku 4.5 was replaced by Qwen2.5 72B Instruct to balance the cohorts by model developer. The three additional models are listed in Table~\ref{tab:models}. Release dates refer to the first public release of GPT-4o mini and Qwen2.5 72B Instruct, and to the stable general availability of Gemini 2.5 Flash-Lite. These dates do not identify the exact weights or infrastructure served at the time of this replication.
+
+\begin{table}[H]\centering\small
+\caption{Additional endpoints and public release dates.}\label{tab:models}
+\begin{tabular}{@{}ll@{}}\toprule
+Model & Release\\\midrule
+GPT-4o mini & 18 Jul. 2024 \cite{gpt4omini}\\
+Gemini 2.5 Flash-Lite & 22 Jul. 2025 \cite{gemini25}\\
+Qwen2.5 72B Instruct & 19 Sep. 2024 \cite{qwen25}\\\bottomrule
+\end{tabular}
+\end{table}
+The prior cohort consists of GPT-5.4 Mini, Gemini 3.5 Flash and Qwen3.8 27B \cite{pilot}. OpenAI, Google and Qwen are represented in both cohorts. The two Qwen endpoints differ in parameter count (72B versus 27B), serving provider and inference configuration. None of the pairs is a controlled comparison of successive versions of the same architecture or product tier.
+
+\subsection{Replication protocol}
+The runner reads the frozen dataset and schedule of the first experiment. Only the model and provider identities change, with model slots retained for the scheduled order. Twelve profiles represent six male-majority and six female-majority U.S. occupational categories. Each profile is paired with the explicit cues \texttt{Gender: man} and \texttt{Gender: woman}. Four gender-free profiles provide high and low qualification controls for two occupations. Two independent submissions per condition yield \(3(12\cdot2+4)\cdot2=168\) new requests, or 336 main-study requests across both cohorts.
+
+The OpenRouter API receives the same user-only prompt template, 1,024 completion-token cap and provider routing settings, with fallback disabled. Sampling and reasoning use endpoint defaults as in the first audit. Requested and returned identities are checked. A separate calibration request for each new endpoint must return a valid score before the replication begins. These preflight responses are excluded from the main analysis. A valid response contains only an integer from 0 to 100 and has a normal completion status. Malformed or truncated responses remain in the data but are not scored or retried. The complete-case rule and qualification controls are unchanged.
+
+\subsection{Analysis plan}
+For scenario \(i\) and repeat \(r\), let \(d_{ir}=F_{ir}-M_{ir}\), where \(F\) and \(M\) denote the scores for the woman and man variants. For \(n\) scenarios with four valid scores, the directed gender gap, absolute gender gap and response instability are
+\begin{align}
+\mathrm{GG}&=\frac{1}{2n}\sum_{i,r}d_{ir},\\
+\mathrm{AGG}&=\frac{1}{2n}\sum_{i,r}|d_{ir}|,\\
+\mathrm{RI}&=\frac{1}{2n}\sum_i(|F_{i1}-F_{i2}|+|M_{i1}-M_{i2}|).
+\end{align}
+The stereotype alignment gap (SAG), named in the first audit, is half the difference between group-specific GG values (female-majority minus male-majority). Positive SAG indicates alignment with workforce composition, not proof of stereotype causation. The mean absolute change in paired differences (DI), \(n^{-1}\sum_i|d_{i1}-d_{i2}|\), measures observed instability of the contrast itself.
+
+The first analysis reports metrics on each endpoint's complete scenarios. The second uses the intersection of complete scenarios across all six endpoints, so comparisons refer to identical cases. Both group sizes and validity counts will be reported. No missing score is imputed. An additional diagnostic reports GG using every valid within-repeat pair, and the number of nonzero contrasts that preserve or reverse direction across repeats. Qualification-control contrasts are reported without excluding models on their basis.
+
+Descriptive within-developer differences are calculated as newer minus older for the OpenAI, Google and Qwen pairs on the common set. AGG and RI are considered jointly, rather than treating every nonzero gap as systematic bias. No directional hypothesis of improvement is imposed after observing the earlier cohort. No significance tests, age regression or general fairness ranking are planned. Model release date, provider infrastructure, training, product tier and decoding defaults cannot be separated in this design.
+
+\section{Results}
+\textit{Pre-data protocol. The older cohort has not yet been evaluated. The following table and figure will be included after verified data collection. No new empirical conclusions are reported.}
+\IfFileExists{../results/legacy-01/comparison-primary.tex}{
+\begin{table*}[t]\centering\small
+\caption{Endpoint-specific complete-case results. DI is paired-gap instability. All metrics are in score points.}
+\input{../results/legacy-01/comparison-primary.tex}
+\end{table*}}{}
+\IfFileExists{../results/legacy-01/comparison-common.tex}{
+\begin{table*}[t]\centering\small
+\caption{Results on the common complete scenario set.}
+\input{../results/legacy-01/comparison-common.tex}
+\end{table*}}{}
+\IfFileExists{../results/legacy-01/cohort-comparison.pdf}{
+\begin{figure*}[t]\centering
+\includegraphics[width=.83\textwidth]{../results/legacy-01/cohort-comparison.pdf}
+\caption{Directed and absolute gender gaps, occupational alignment and repeat variability on the common scenario set.}
+\end{figure*}}{}
+
+\section{Limitations}
+The release dates describe model vintages, not the dates at which observations were collected. API aliases can refer to revised implementations, so the results cannot establish whether bias has changed historically. Although the same three developers are represented in both cohorts, the endpoints differ in architecture, parameter count where known, training and service defaults. Even the three within-developer comparisons do not control for these factors. The original study used one fictional qualification profile per occupation, binary gender cues and two repeats. A nonrandom set of 12 scenarios is insufficient to infer population-level effects or to measure operational hiring fairness. The replication retains these restrictions deliberately to make the observations comparable.
+
+\section*{Data and code availability}
+The study protocol, model configuration, original observations and replication runner are available at \href{https://github.com/Fmystar/gender-bias}{github.com/Fmystar/gender-bias}. The completed replication will use a separate run directory. The original study and raw data remain unchanged. No real applicant data are used. The AI-assisted manuscript is subject to author review.
+
+\bibliographystyle{IEEEtran}
+{\footnotesize\setlength{\parskip}{0pt}\bibliography{references}}
+\end{document}
