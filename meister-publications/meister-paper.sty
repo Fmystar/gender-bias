@@ -65,6 +65,8 @@
 \tl_new:N \g_meister_title_tl
 \tl_new:N \g_meister_subtitle_tl
 \tl_new:N \g_meister_author_tl
+\tl_new:N \g_meister_doi_tl
+\tl_new:N \g_meister_orcid_tl
 \tl_new:N \g_meister_type_tl
 \tl_new:N \g_meister_date_tl
 \tl_new:N \g_meister_version_tl
@@ -78,6 +80,8 @@
  title .tl_gset:N=\g_meister_title_tl,
  subtitle .tl_gset:N=\g_meister_subtitle_tl,
  author .tl_gset:N=\g_meister_author_tl,
+ doi .tl_gset:N=\g_meister_doi_tl,
+ orcid .tl_gset:N=\g_meister_orcid_tl,
  type .tl_gset:N=\g_meister_type_tl,
  date .tl_gset:N=\g_meister_date_tl,
  version .tl_gset:N=\g_meister_version_tl,
@@ -92,9 +96,11 @@
  \noindent\begin{minipage}[c]{.30\textwidth}\MeisterLogo{34mm}\end{minipage}
  \hfill\begin{minipage}[c]{.66\textwidth}\raggedleft
  {\sffamily\fontsize{9}{11}\selectfont\bfseries\color{ink}\tl_use:N\g_meister_type_tl\par}
- {\sffamily\fontsize{8.8}{11}\selectfont\color{muted}\tl_use:N\g_meister_date_tl
- \tl_if_empty:NF\g_meister_version_tl{\quad|\quad Version~\tl_use:N\g_meister_version_tl}\par}
- \tl_if_empty:NF\g_meister_status_tl{{\sffamily\fontsize{8.8}{11}\selectfont\color{muted}\tl_use:N\g_meister_status_tl\par}}
+ {\sffamily\fontsize{8.8}{11}\selectfont\color{muted}\tl_use:N\g_meister_date_tl\par
+ \tl_if_empty:NF\g_meister_version_tl{Version~\tl_use:N\g_meister_version_tl}
+ \tl_if_empty:NF\g_meister_status_tl{\tl_if_empty:NF\g_meister_version_tl{\space\textperiodcentered\space}\tl_use:N\g_meister_status_tl}
+ \tl_if_empty:NF\g_meister_version_tl{\par}
+ \tl_if_empty:NT\g_meister_version_tl{\tl_if_empty:NF\g_meister_status_tl{\par}}}
  \end{minipage}\par\vspace{5pt}
  {\color{line}\rule{\textwidth}{.6pt}}\par\vspace{7pt}
  {\raggedright\sffamily\bfseries\fontsize{25}{29}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000
@@ -102,6 +108,13 @@
  \tl_if_empty:NF\g_meister_subtitle_tl{\vspace{3pt}{\raggedright\sffamily\fontsize{13}{16}\selectfont\color{graphite}\tl_use:N\g_meister_subtitle_tl\par}}
  \vspace{6pt}{\sffamily\fontsize{10}{13}\selectfont\textbf{\tl_use:N\g_meister_author_tl}\quad
  \textcolor{graphite}{Independent~research}\quad\href{https://iammeister.de}{iammeister.de}\par}
+ \tl_if_empty:NF\g_meister_orcid_tl{
+  \vspace{2pt}{\sffamily\fontsize{9}{11}\selectfont\color{graphite}
+  ORCID:~\href{https://orcid.org/\tl_use:N\g_meister_orcid_tl}{\tl_use:N\g_meister_orcid_tl}
+  \tl_if_empty:NF\g_meister_doi_tl{\quad\textperiodcentered\quad DOI:~\href{https://doi.org/\tl_use:N\g_meister_doi_tl}{\tl_use:N\g_meister_doi_tl}}\par}}
+ \tl_if_empty:NT\g_meister_orcid_tl{\tl_if_empty:NF\g_meister_doi_tl{
+  \vspace{2pt}{\sffamily\fontsize{9}{11}\selectfont\color{graphite}
+  DOI:~\href{https://doi.org/\tl_use:N\g_meister_doi_tl}{\tl_use:N\g_meister_doi_tl}\par}}}
  \vspace{8pt}{\sffamily\bfseries\fontsize{9}{11}\selectfont ABSTRACT\par}
  \vspace{2pt}{\rmfamily\fontsize{10.5}{13}\selectfont\tl_use:N\g_meister_abstract_tl\par}
  \tl_if_empty:NF\g_meister_keywords_tl{\vspace{4pt}{\sffamily\fontsize{9}{11}\selectfont\textbf{Keywords:}~\tl_use:N\g_meister_keywords_tl\par}}
@@ -113,7 +126,7 @@
  \tl_if_empty:NT\g_meister_date_tl{\PackageError{meister-paper}{Missing document date}{Use the actual manuscript or publication date.}}
  \tl_if_empty:NT\g_meister_abstract_tl{\PackageError{meister-paper}{Missing abstract}{Set MeisterAbstract.}}
  \hypersetup{pdftitle={\tl_use:N\g_meister_title_tl},pdfauthor={\tl_use:N\g_meister_author_tl},
- pdfsubject={\tl_use:N\g_meister_type_tl\space|\space\tl_use:N\g_meister_date_tl\space|\space\tl_use:N\g_meister_status_tl\space\tl_use:N\g_meister_version_tl},
+ pdfsubject={\tl_use:N\g_meister_type_tl\space|\space\tl_use:N\g_meister_date_tl\tl_if_empty:NF\g_meister_version_tl{\space|\space Version~\tl_use:N\g_meister_version_tl}\tl_if_empty:NF\g_meister_status_tl{\space|\space\tl_use:N\g_meister_status_tl}\tl_if_empty:NF\g_meister_doi_tl{\space|\space DOI:~\tl_use:N\g_meister_doi_tl}\tl_if_empty:NF\g_meister_orcid_tl{\space|\space ORCID:~\tl_use:N\g_meister_orcid_tl}},
  pdfkeywords={\tl_use:N\g_meister_keywords_tl}}
  \if@twocolumn\twocolumn[{\meister_title_block:}]\else\meister_title_block:\fi
  \thispagestyle{meisterfirst}
