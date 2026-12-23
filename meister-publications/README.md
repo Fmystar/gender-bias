@@ -24,7 +24,7 @@ Mehrere `--document NAME=PFAD` sind möglich. Ohne Optionen werden nur die Beisp
 
 ## Sprache und Metadaten
 
-Englisch ist Standard. Deutsch: `\\usepackage[german]{meister-paper}`. Babel, Abstract-/Keyword-/Autorenlabel, Dezimaltrennzeichen und PDF-Sprache werden lokalisiert. Verwende bei deutschen Manuskripten passende deutsche Inhalte und Datums-/Statusangaben; Publikationstypen bleiben Research Note, Research Protocol, Working Paper oder Technical Report. Einspaltig durch Weglassen von twocolumn in der Dokumentklasse.
+Englisch ist Standard. Deutsch: `\usepackage[german]{meister-paper}`. Babel, Abstract-/Keyword-/Autorenlabel, Dezimaltrennzeichen und PDF-Sprache werden lokalisiert. Verwende bei deutschen Manuskripten passende deutsche Inhalte und Datums-/Statusangaben; Publikationstypen bleiben Research Note, Research Protocol, Working Paper oder Technical Report. Einspaltig durch Weglassen von twocolumn in der Dokumentklasse.
 
 `MeisterSetup` und `MeisterAbstract` definieren Autor, Titel, Untertitel, Datum, Typ, optional Nummer, Version, Status, DOI, ORCID, Keywords. Der Autor ist verpflichtend; keine erfundenen Angaben. PDF-Titel umfasst Untertitel, PDF-Subject enthält Typ, Nummer, Version, Status; DOI und ORCID sind separate verlinkte PDF-Felder. Die freigegebene Typografie und die Originalmarke bleiben unverändert.
 

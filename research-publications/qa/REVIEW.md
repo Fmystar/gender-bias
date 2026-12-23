@@ -32,3 +32,7 @@ The CI artifact and supplied source archive contain the new PDFs, generated tabl
 ## Bibliographic metadata and tracked PDF update
 
 The later [build 15](https://github.com/Fmystar/gender-bias/actions/runs/51345725863) passed the independent data audit, two reproducibility builds, and explicit checks for the full titles, author, research-note numbers 001/002, version 1.0, review status, keywords, DOI and ORCID custom PDF fields, visible identifiers and URI annotations. It committed the regenerated PDFs to the review branch. Paper 02 links to the DOI of Paper 01. The previous base snapshots are preserved in Git history. DOI and ORCID link targets were verified within the PDFs, not independently resolved at the external services.
+
+## Superseding integration review (23 December 2026)
+
+The preceding sections record the historical review state. Design approval has since been given by the owner; paper-specific scientific approval remains pending. The short fifth page of Paper 01 and short second page of the two-column reference have been eliminated without typography reduction. Current status and build evidence are in [INTEGRATION.md](INTEGRATION.md).

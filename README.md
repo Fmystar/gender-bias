@@ -1,13 +1,13 @@
 # Gender Bias — a counterfactual micro-benchmark
 
-**MEISTER Research Notes 001 and 002, manuscript version 1.0, not peer reviewed.** Both runs are complete (22 and 23 December 2026). An exploratory audit of fictional application scoring, not a hiring tool.
+**MEISTER Research Notes 001 and 002, manuscript version 1.0, not peer reviewed.** This branch is the final scientific-review candidate after design approval; the previous main-branch publication snapshot and historical Zenodo deposits have not been replaced. Both runs are complete (22 and 23 December 2026). An exploratory audit of fictional application scoring, not a hiring tool.
 
 ## Publications
 
 - **[Research Note 001: Same Qualifications, Different Gender (PDF)](paper/main.pdf)** · [DOI](https://doi.org/10.5281/zenodo.25566545) · [LaTeX source](paper/main.tex)
 - **[Research Note 002: Gender Cue Sensitivity Across Model Generations (PDF)](paper-02/main.pdf)** · [DOI](https://doi.org/10.5281/zenodo.25566604) · [LaTeX source](paper-02/main.tex)
 
-Author: Florian Meister · [ORCID](https://orcid.org/0009-0003-1116-7615). Both tracked PDFs are generated and validated against their current manuscript sources. [Verified build](https://github.com/Fmystar/gender-bias/actions/runs/51345725863). No paid preflight or live commands are required to build the papers.
+Author: Florian Meister · [ORCID](https://orcid.org/0009-0003-1116-7615). Both tracked PDFs are generated and validated against their current manuscript sources. [Verified build](https://github.com/Fmystar/gender-bias/actions/runs/51348228306). No paid preflight or live commands are required to build the papers.
 
 ## Study 2: older-model replication (completed)
 
