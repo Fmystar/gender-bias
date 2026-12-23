@@ -36,6 +36,7 @@ jobs:
           python meister-publications/audit.py > /tmp/meister-audit.json
       - name: Provision pinned official desktop fonts
         run: python meister-publications/setup_fonts.py
+      # Shared absolute font root prevents stale relative-path font cache entries.
       - name: Build and verify actual research notes and examples twice
         run: python meister-publications/build.py --repeat
       - name: Assemble review delivery
