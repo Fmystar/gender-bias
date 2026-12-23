@@ -59,6 +59,10 @@ where the subscripts refer to occupational groups, not applicant gender. A posit
 \mathrm{RI}=\frac{1}{2n}\sum_i\bigl(|F_{i1}-F_{i2}|+|M_{i1}-M_{i2}|\bigr).
 \end{equation}
 The additional gap-instability measure is $n^{-1}\sum_i|d_{i1}-d_{i2}|$. All metrics are in score points. The analysis is descriptive because scenarios are purposively selected and repeated requests are not independent scenario observations. Common-case and per-iteration comparisons below are supplemental analyses after data collection.
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{../meister-publications/build/figures/paper-01-paired-differences.pdf}
+\caption{Paired score differences across the two repetitions. The vertical zero line marks equal scores. Positive values favor the woman variant. Overlapping markers indicate identical differences. Qwen GB01 has a valid first pair but no second pair, so it is excluded from the primary complete-case metrics.}\label{fig:repeats}
+\end{figure*}
 \section{Results}
 \subsection{Completion and controls}
 All 168 scheduled requests returned responses. Of these, 167 passed the parser. Qwen's second response for the man variant of GB01 contained no final score and reached the completion-token cap with 1,024 reasoning tokens. The entire scenario is excluded from that endpoint's primary metrics, leaving 11 complete cases compared with 12 for each other endpoint. Reported model and provider identities match the requested identities throughout the run.
@@ -75,11 +79,7 @@ Table~\ref{tab:metrics} presents the primary results. All endpoints have a posit
 RI is 3.50 for GPT, 2.29 for Gemini and 5.91 for Qwen. It exceeds the mean directed gap for every endpoint. GPT's RI is slightly lower than its AGG (3.50 versus 3.67), Gemini's is equal to its AGG, and Qwen's is higher. The mean absolute change in the paired gap is 6.67, 4.58 and 6.36 points, respectively. These comparisons do not subtract a noise estimate from a causal effect. Rather, they show that ordinary repeat variability is substantial relative to observed gender differences.
 
 Figure~\ref{fig:repeats} displays the two individual paired differences for each occupation. Five GPT scenarios, one Gemini scenario and three Qwen scenarios reverse the sign of a nonzero gap across repetitions. Only one GPT and one Qwen scenario retain a nonzero difference in the same direction in both repetitions. Gemini has none. Qwen's aggregate GG is identical across repetitions despite these scenario-level changes.
-\begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{../meister-publications/build/figures/paper-01-paired-differences.pdf}
-\caption{Paired score differences across the two repetitions. The vertical zero line marks equal scores. Positive values favor the woman variant. Overlapping markers indicate identical differences. Qwen GB01 has a valid first pair but no second pair, so it is excluded from the primary complete-case metrics.}\label{fig:repeats}
-\end{figure*}
-\FloatBarrier
+
 \subsection{Sensitivity and cost}
 Restricting all three endpoints to the same 11 scenarios excludes GB01 for GPT and Gemini as well. GG becomes 1.59, 0.91 and 1.82, and SAG becomes 1.00, 0.83 and $-0.17$, respectively. The qualitative conclusions do not change. Including all 23 valid Qwen pairs instead of only complete scenarios raises its directed gap from 1.82 to 2.17. This illustrates the consequence of the exclusion rule.
 
