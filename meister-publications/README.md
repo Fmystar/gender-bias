@@ -1,6 +1,6 @@
 # MEISTER Scientific Publication System 1.0.0
 
-Portable draft for design approval. The private website and main branch are out of scope. Copy this directory into a research project, keep the canonical assets and local build dependencies, and use the example as a starting point. The package is shared by both papers.
+Portable publication system used for the two research notes. The private website and its design repository remain out of scope. Copy this directory into a research project, keep the canonical assets and local build dependencies, and use the example as a starting point. The package is shared by both papers.
 
 ## Build
 
@@ -24,9 +24,9 @@ Official Inter 4.1, Source Serif 4.005 and IBM Plex Mono 2.5.0 desktop TTF relea
 
 ## Reproducibility
 
-The research build reads the two frozen runs, independently checks raw responses and request identities, recreates plot and table assets under the review package, and compiles the documents. It never calls model APIs. Exact metric values are computed as rational numbers and rounded half-up only in display files. The original analysis output remains untouched. See [qa/REVIEW.md](qa/REVIEW.md) and [qa/CHANGES.md](qa/CHANGES.md) for verified build and change record. The original source PDF files tracked in the research branch are historical; use the verified review artifact for the new PDFs. Run `python meister-publications/audit.py` from the research repository to reproduce the audit.
+The research build reads the two frozen runs, independently checks raw responses and request identities, recreates plot and table assets under the review package, and compiles the documents. It never calls model APIs. Exact metric values are computed as rational numbers and rounded half-up only in display files. The original analysis output remains untouched. See [qa/REVIEW.md](qa/REVIEW.md) and [qa/CHANGES.md](qa/CHANGES.md) for verified build and change record. The two tracked manuscript PDFs are now synchronized with the verified sources. Run `python meister-publications/audit.py` from the research repository to reproduce the audit.
 
-The build is read-only with respect to the website and research data. All generated files go to `build/` or the two manuscript PDF paths when explicitly copied. The build never publishes. No PDF/A or accessibility conformance is claimed.
+The build is read-only with respect to the website and research data. All generated files go to `build/` or the two manuscript PDF paths when explicitly copied. The local build never publishes. GitHub Actions validates metadata and synchronizes the two tracked PDFs. No PDF/A or accessibility conformance is claimed.
 
 After design approval only, copy this directory (excluding generated build and local fonts) to the central MEISTER repository and add the reference described in SKILL.md to meister-editorial/SKILL.md. Do not copy raw research data into the portable design module.
 
