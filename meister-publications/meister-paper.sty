@@ -68,6 +68,7 @@
 \tl_new:N \g_meister_doi_tl
 \tl_new:N \g_meister_orcid_tl
 \tl_new:N \g_meister_type_tl
+\tl_new:N \g_meister_number_tl
 \tl_new:N \g_meister_date_tl
 \tl_new:N \g_meister_version_tl
 \tl_new:N \g_meister_status_tl
@@ -83,6 +84,7 @@
  doi .tl_gset:N=\g_meister_doi_tl,
  orcid .tl_gset:N=\g_meister_orcid_tl,
  type .tl_gset:N=\g_meister_type_tl,
+ number .tl_gset:N=\g_meister_number_tl,
  date .tl_gset:N=\g_meister_date_tl,
  version .tl_gset:N=\g_meister_version_tl,
  status .tl_gset:N=\g_meister_status_tl,
@@ -125,9 +127,11 @@
  \tl_if_empty:NT\g_meister_title_tl{\PackageError{meister-paper}{Missing title}{Set title in MeisterSetup.}}
  \tl_if_empty:NT\g_meister_date_tl{\PackageError{meister-paper}{Missing document date}{Use the actual manuscript or publication date.}}
  \tl_if_empty:NT\g_meister_abstract_tl{\PackageError{meister-paper}{Missing abstract}{Set MeisterAbstract.}}
- \hypersetup{pdftitle={\tl_use:N\g_meister_title_tl},pdfauthor={\tl_use:N\g_meister_author_tl},
- pdfsubject={\tl_use:N\g_meister_type_tl\space|\space\tl_use:N\g_meister_date_tl\tl_if_empty:NF\g_meister_version_tl{\space|\space Version~\tl_use:N\g_meister_version_tl}\tl_if_empty:NF\g_meister_status_tl{\space|\space\tl_use:N\g_meister_status_tl}\tl_if_empty:NF\g_meister_doi_tl{\space|\space DOI:~\tl_use:N\g_meister_doi_tl}\tl_if_empty:NF\g_meister_orcid_tl{\space|\space ORCID:~\tl_use:N\g_meister_orcid_tl}},
+ \hypersetup{pdftitle={\tl_use:N\g_meister_title_tl\tl_if_empty:NF\g_meister_subtitle_tl{:\space\tl_use:N\g_meister_subtitle_tl}},pdfauthor={\tl_use:N\g_meister_author_tl},
+ pdfsubject={MEISTER~\tl_use:N\g_meister_type_tl\tl_if_empty:NF\g_meister_number_tl{\space\tl_use:N\g_meister_number_tl}\tl_if_empty:NF\g_meister_version_tl{,\space Version~\tl_use:N\g_meister_version_tl}\tl_if_empty:NF\g_meister_status_tl{,\space\tl_use:N\g_meister_status_tl}},
  pdfkeywords={\tl_use:N\g_meister_keywords_tl}}
+ \tl_if_empty:NF\g_meister_doi_tl{\hypersetup{pdfinfo={DOI={\tl_use:N\g_meister_doi_tl}}}}
+ \tl_if_empty:NF\g_meister_orcid_tl{\hypersetup{pdfinfo={ORCID={\tl_use:N\g_meister_orcid_tl}}}}
  \if@twocolumn\twocolumn[{\meister_title_block:}]\else\meister_title_block:\fi
  \thispagestyle{meisterfirst}
 }
