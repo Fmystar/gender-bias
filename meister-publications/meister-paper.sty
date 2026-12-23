@@ -1,0 +1,125 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{meister-paper}[2026/12/23 v1.0.0 MEISTER scientific publication system]
+\providecommand{\MeisterRoot}{.}
+\newif\ifmeisterfallback
+\DeclareOption{fallback}{\meisterfallbacktrue}
+\ProcessOptions\relax
+\RequirePackage{iftex}
+\ifLuaTeX\else\PackageError{meister-paper}{LuaLaTeX required}{Use latexmk -lualatex.}\fi
+\RequirePackage{fontspec}
+\RequirePackage{amsmath,unicode-math}
+\ifmeisterfallback
+  \PackageWarningNoLine{meister-paper}{EXPLICIT FALLBACK: TeX Gyre Pagella / Heros / Latin Modern Mono}
+  \setmainfont{TeX Gyre Pagella}
+  \setsansfont{TeX Gyre Heros}
+  \setmonofont{Latin Modern Mono}
+\else
+  \setmainfont{SourceSerif4-Regular.ttf}[Path=\MeisterRoot/assets/fonts/,BoldFont=SourceSerif4-Bold.ttf,ItalicFont=SourceSerif4-It.ttf,BoldItalicFont=SourceSerif4-BoldIt.ttf,Ligatures=TeX]
+  \setsansfont{Inter-Regular.ttf}[Path=\MeisterRoot/assets/fonts/,BoldFont=Inter-Bold.ttf,ItalicFont=Inter-Italic.ttf,BoldItalicFont=Inter-BoldItalic.ttf,Ligatures=TeX]
+  \setmonofont{IBMPlexMono-Regular.ttf}[Path=\MeisterRoot/assets/fonts/,BoldFont=IBMPlexMono-Bold.ttf,ItalicFont=IBMPlexMono-Italic.ttf,BoldItalicFont=IBMPlexMono-BoldItalic.ttf,Scale=MatchLowercase]
+\fi
+\setmathfont{latinmodern-math.otf}
+\RequirePackage[english]{babel}
+\RequirePackage[a4paper,margin=19mm,top=21mm,bottom=19mm,headheight=20pt,headsep=6mm]{geometry}
+\RequirePackage{microtype,booktabs,array,graphicx,float,caption,fancyhdr,titlesec,etoolbox,siunitx,tabularx,balance}
+\RequirePackage[table]{xcolor}
+\RequirePackage{xurl}
+\RequirePackage[hidelinks,unicode]{hyperref}
+\definecolor{ink}{HTML}{191A1C}
+\definecolor{graphite}{HTML}{414447}
+\definecolor{muted}{HTML}{64666A}
+\definecolor{line}{HTML}{D6D5CF}
+\definecolor{accent}{HTML}{8566B0}
+\definecolor{accenttext}{HTML}{684493}
+\definecolor{teal}{HTML}{398879}
+\definecolor{blue}{HTML}{5079AC}
+\definecolor{ochre}{HTML}{A67428}
+\pagecolor{white}\color{ink}
+\setlength{\columnsep}{8mm}
+\linespread{1.08}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus .5pt}
+\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\sisetup{group-digits=false,table-number-alignment=center,output-decimal-marker={.}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{13}{16}\selectfont\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{11}{14}\selectfont\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+\DeclareCaptionFont{meistercaption}{\fontsize{9}{11}\selectfont}
+\captionsetup{font=meistercaption,labelfont={bf,sf},textfont=normalfont,justification=raggedright,singlelinecheck=false,skip=5pt}
+\newcommand{\MeisterTableFont}{\fontsize{9}{11}\selectfont}
+\newcommand{\MeisterCode}[1]{\texttt{#1}}
+\newcommand{\MeisterLogo}[1]{\includegraphics[width=#1]{\MeisterRoot/assets/meister-logo-horizontal.pdf}}
+\newcommand{\MeisterBalance}{\if@twocolumn\balance\fi}
+\AtBeginEnvironment{thebibliography}{\fontsize{9}{11.4}\selectfont\setlength{\parskip}{0pt}\setlength{\itemsep}{2pt}\urlstyle{same}}
+\ExplSyntaxOn
+\tl_new:N \g_meister_title_tl
+\tl_new:N \g_meister_subtitle_tl
+\tl_new:N \g_meister_author_tl
+\tl_new:N \g_meister_type_tl
+\tl_new:N \g_meister_date_tl
+\tl_new:N \g_meister_version_tl
+\tl_new:N \g_meister_status_tl
+\tl_new:N \g_meister_running_tl
+\tl_new:N \g_meister_keywords_tl
+\tl_new:N \g_meister_abstract_tl
+\tl_gset:Nn \g_meister_author_tl {Florian~Meister}
+\tl_gset:Nn \g_meister_type_tl {Research~Note}
+\keys_define:nn {meister}{
+ title .tl_gset:N=\g_meister_title_tl,
+ subtitle .tl_gset:N=\g_meister_subtitle_tl,
+ author .tl_gset:N=\g_meister_author_tl,
+ type .choices:nn={Research Note,Research Protocol,Working Paper,Technical Report}
+   {\tl_gset_eq:NN \g_meister_type_tl \l_keys_choice_tl},
+ date .tl_gset:N=\g_meister_date_tl,
+ version .tl_gset:N=\g_meister_version_tl,
+ status .tl_gset:N=\g_meister_status_tl,
+ running-title .tl_gset:N=\g_meister_running_tl,
+ keywords .tl_gset:N=\g_meister_keywords_tl
+}
+\NewDocumentCommand{\MeisterSetup}{m}{\keys_set:nn{meister}{#1}}
+\NewDocumentCommand{\MeisterAbstract}{+m}{\tl_gset:Nn\g_meister_abstract_tl{#1}}
+\NewExpandableDocumentCommand{\MeisterRunningTitle}{}{\tl_use:N\g_meister_running_tl}
+\cs_new_protected:Npn \meister_title_block: {
+ \noindent\begin{minipage}[c]{.30\textwidth}\MeisterLogo{34mm}\end{minipage}
+ \hfill\begin{minipage}[c]{.66\textwidth}\raggedleft
+ {\sffamily\fontsize{9}{11}\selectfont\bfseries\color{ink}\tl_use:N\g_meister_type_tl\par}
+ {\sffamily\fontsize{8.8}{11}\selectfont\color{muted}\tl_use:N\g_meister_date_tl
+ \tl_if_empty:NF\g_meister_version_tl{\quad|\quad Version~\tl_use:N\g_meister_version_tl}\par}
+ \tl_if_empty:NF\g_meister_status_tl{{\sffamily\fontsize{8.8}{11}\selectfont\color{muted}\tl_use:N\g_meister_status_tl\par}}
+ \end{minipage}\par\vspace{5pt}
+ {\color{line}\rule{\textwidth}{.6pt}}\par\vspace{7pt}
+ {\raggedright\sffamily\bfseries\fontsize{25}{29}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000
+ \tl_use:N\g_meister_title_tl\par}
+ \tl_if_empty:NF\g_meister_subtitle_tl{\vspace{3pt}{\raggedright\sffamily\fontsize{13}{16}\selectfont\color{graphite}\tl_use:N\g_meister_subtitle_tl\par}}
+ \vspace{6pt}{\sffamily\fontsize{10}{13}\selectfont\textbf{\tl_use:N\g_meister_author_tl}\quad
+ \textcolor{graphite}{Independent~research}\quad\href{https://iammeister.de}{iammeister.de}\par}
+ \vspace{8pt}{\sffamily\bfseries\fontsize{9}{11}\selectfont ABSTRACT\par}
+ \vspace{2pt}{\rmfamily\fontsize{10.5}{13}\selectfont\tl_use:N\g_meister_abstract_tl\par}
+ \tl_if_empty:NF\g_meister_keywords_tl{\vspace{4pt}{\sffamily\fontsize{9}{11}\selectfont\textbf{Keywords:}~\tl_use:N\g_meister_keywords_tl\par}}
+ \vspace{10pt}
+}
+\NewDocumentCommand{\MakeMeisterTitle}{}{
+ \tl_if_empty:NT\g_meister_title_tl{\PackageError{meister-paper}{Missing title}{Set title in MeisterSetup.}}
+ \tl_if_empty:NT\g_meister_date_tl{\PackageError{meister-paper}{Missing document date}{Use the actual manuscript or publication date.}}
+ \tl_if_empty:NT\g_meister_abstract_tl{\PackageError{meister-paper}{Missing abstract}{Set MeisterAbstract.}}
+ \hypersetup{pdftitle={\tl_use:N\g_meister_title_tl},pdfauthor={\tl_use:N\g_meister_author_tl},
+ pdfsubject={\tl_use:N\g_meister_type_tl\space|\space\tl_use:N\g_meister_date_tl\space|\space\tl_use:N\g_meister_status_tl\space\tl_use:N\g_meister_version_tl},
+ pdfkeywords={\tl_use:N\g_meister_keywords_tl}}
+ \if@twocolumn\twocolumn[{\meister_title_block:}]\else\meister_title_block:\fi
+ \thispagestyle{meisterfirst}
+}
+\ExplSyntaxOff
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\MeisterLogo{27mm}}
+\fancyhead[R]{\sffamily\fontsize{8.5}{11}\selectfont\color{muted}\MeisterRunningTitle}
+\renewcommand{\headrulewidth}{.4pt}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\thepage}
+\fancypagestyle{meisterfirst}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\thepage}}
+\endinput
