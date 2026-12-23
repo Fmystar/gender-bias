@@ -33,9 +33,6 @@ def compile_doc(src,name,fallback=False,onecolumn=False):
     out=BUILD/"tex"/name
     out.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy()
-    cache=BUILD/"font-cache"
-    cache.mkdir(parents=True,exist_ok=True)
-    env["TEXMFCACHE"]=str(cache)
     env["TEXINPUTS"]=str(SYSTEM)+os.pathsep+env.get("TEXINPUTS","")
     env["SOURCE_DATE_EPOCH"]="1797984000"
     env["FORCE_SOURCE_DATE"]="1"
