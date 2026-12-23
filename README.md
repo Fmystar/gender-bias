@@ -1,13 +1,13 @@
 # Gender Bias — a counterfactual micro-benchmark
 
-**Status: pilot-01 completed on 22 December 2026; research note available in [paper/](paper/).** An exploratory audit of fictional application scoring, not a hiring tool.
+**Review branch: MEISTER Scientific Publication System 1.0.0.** Both runs are complete (22 and 23 December 2026). This branch is for design approval only; no release or merge. An exploratory audit of fictional application scoring, not a hiring tool.
 
 ## Publications
 
 - [Paper I: Same Qualifications, Different Gender (PDF)](paper/main.pdf)
-- [Paper II: Gender Cue Sensitivity Across Model Generations (PDF, pre-data protocol)](paper-02/main.pdf)
+- [Paper II: Gender Cue Sensitivity Across Model Generations (PDF, empirical design review draft)](paper-02/main.pdf)
 
-## Study 2: older-model replication (prepared)
+## Study 2: older-model replication (completed)
 
 [Gender Cue Sensitivity Across Model Generations](paper-02/main.tex) extends the same protocol to GPT-4o mini, Gemini 2.5 Flash-Lite and Qwen2.5 72B Instruct. The 2024–2025 cohort adds 168 main requests. The first run remains unchanged. Model dates identify public release generations, not historical API observations.
 
@@ -22,7 +22,7 @@ python evaluate.py --run-id legacy-01
 python compare.py --run-id legacy-01
 ```
 
-See [paper-02/README.md](paper-02/README.md) for the frozen replication protocol, separate results, and publication workflow. No older-cohort results have been collected yet. The paper compares all six endpoints on endpoint-specific and shared complete cases. It does not interpret release age as a causal variable.
+See [paper-02/README.md](paper-02/README.md) for the frozen replication protocol, separate results, and publication workflow. All 168 older-cohort responses were valid. The second note reports both primary and matched results for all six endpoints. The paper compares all six endpoints on endpoint-specific and shared complete cases. It does not interpret release age as a causal variable.
 
 ## Findings (pilot-01)
 
@@ -35,6 +35,10 @@ See [paper-02/README.md](paper-02/README.md) for the frozen replication protocol
 | Qwen3.8 27B | 11 | 1.82 | 3.64 | -0.17 | 5.91 |
 
 All endpoints have a small positive mean woman-minus-man gap. Repeat variability is comparable to or larger than the corresponding absolute gaps, and alignment with occupational composition is inconsistent. These are descriptive observations, not proof of systematic bias or fairness. One Qwen response reached the token cap without a final score. The complete data are in [results/pilot-01](results/pilot-01). The independent offline audit is `python paper/audit.py`.
+
+## Review build
+
+The shared [publication system](meister-publications/README.md) contains the LuaLaTeX package, reproducible font provisioning, plotting style, examples and QA. `python meister-publications/setup_fonts.py` followed by `python meister-publications/build.py` produces the PDFs without model requests. The historical protocol for Paper II is retained under [paper-02/history](paper-02/history/). No website change, no publication and no merge into main.
 
 ## Research question
 
