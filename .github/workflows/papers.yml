@@ -1,61 +1,79 @@
-name: Build scientific papers
+name: MEISTER publication review build
 on:
   push:
+    branches:
+      - meister-publications-1.0.0
     paths:
+      - 'meister-publications/**'
       - 'paper/**'
       - 'paper-02/**'
-      - 'results/legacy-01/comparison-*.tex'
-      - 'results/legacy-01/cohort-comparison.pdf'
       - '.github/workflows/papers.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: meister-papers-${{ github.ref }}
+  group: meister-review-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build:
+  review:
+    if: github.ref == 'refs/heads/meister-publications-1.0.0'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Install TeX Live
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-publishers
-      - name: Build original research note
-        working-directory: paper
-        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-      - name: Build replication protocol
-        working-directory: paper-02
-        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-      - name: Collect PDFs
+          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-publishers lmodern poppler-utils libcairo2
+          python -m pip install -r meister-publications/requirements-publications.txt
+      - name: Verify unchanged frozen data and original runner
         run: |
-          mkdir -p publications
-          cp paper/main.pdf publications/MEISTER-Gender-Cues.pdf
-          cp paper-02/main.pdf publications/MEISTER-Model-Generations.pdf
+          git diff --exit-code b457de32f07c5ef39d36f9f409c098411e532011 -- results benchmark.py legacy.py config.json config.legacy.json dataset.json evaluate.py compare.py paper/protocol-v1.tex paper/protocol-v1-references.bib
+          python meister-publications/audit.py > /tmp/meister-audit.json
+      - name: Provision pinned official desktop fonts
+        run: python meister-publications/setup_fonts.py
+      - name: Build and verify actual research notes and examples twice
+        run: python meister-publications/build.py --repeat
+      - name: Assemble review delivery
+        run: |
+          mkdir -p review-delivery/before
+          git show b457de32f07c5ef39d36f9f409c098411e532011:paper/main.pdf > review-delivery/before/Paper-01-before.pdf
+          git show b457de32f07c5ef39d36f9f409c098411e532011:paper-02/main.pdf > review-delivery/before/Paper-02-before-mixed-status.pdf
+          pdftoppm -r 115 -png review-delivery/before/Paper-01-before.pdf review-delivery/before/Paper-01-before
+          pdftoppm -r 115 -png review-delivery/before/Paper-02-before-mixed-status.pdf review-delivery/before/Paper-02-before
+          cp -r meister-publications/build/{pdf,figures,qa,renders} review-delivery/
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          import subprocess
+          selected = subprocess.check_output(['git','ls-files','-z','meister-publications','paper','paper-02','results','benchmark.py','legacy.py','evaluate.py','compare.py','config.json','config.legacy.json','dataset.json','README.md','requirements.txt'],text=True).split('\0')
+          with ZipFile('review-delivery/MEISTER-Publications-1.0.0-Sources.zip','w',ZIP_DEFLATED) as z:
+              for p in selected:
+                  if p and p not in ('paper/main.pdf','paper-02/main.pdf') and not p.lower().endswith(('.ttf','.otf','.woff','.woff2')):
+                      z.write(p,p)
+              for p in Path('meister-publications/build/figures').glob('*'):
+                  if p.is_file(): z.write(p,p.as_posix())
+              for p in Path('meister-publications/build/qa').glob('*'):
+                  if p.is_file(): z.write(p,p.as_posix())
+              z.write('meister-publications/build/pdf/MEISTER-Paper-01.pdf','paper/main.pdf')
+              z.write('meister-publications/build/pdf/MEISTER-Paper-02.pdf','paper-02/main.pdf')
+              z.write('meister-publications/build/pdf/MEISTER-Reference.pdf','meister-publications/examples/reference.pdf')
+              z.write('meister-publications/build/pdf/MEISTER-Reference-Single-Column.pdf','meister-publications/examples/reference-single-column.pdf')
+              z.write('meister-publications/assets/meister-logo-horizontal.pdf','meister-publications/assets/meister-logo-horizontal.pdf')
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: MEISTER-papers
-          path: publications/*.pdf
+          name: MEISTER-publications-1.0.0-review
+          path: review-delivery/
           if-no-files-found: error
-
-      - name: Publish compiled PDFs in the repository
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git fetch origin main
-          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-            echo "Main changed during this build; skipping publication of stale PDFs."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f -- paper/main.pdf paper-02/main.pdf
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git commit -m "Publish compiled research papers [skip ci]"
-          git push origin HEAD:main
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: MEISTER-build-diagnostics
+          path: meister-publications/build/
+          if-no-files-found: ignore
