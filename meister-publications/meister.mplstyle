@@ -1,0 +1,35 @@
+# MEISTER Scientific Publication System 1.0.0
+figure.facecolor: white
+axes.facecolor: white
+savefig.facecolor: white
+text.color: 191A1C
+axes.labelcolor: 191A1C
+axes.edgecolor: 414447
+axes.linewidth: 0.65
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.axisbelow: True
+grid.color: D6D5CF
+grid.linewidth: 0.45
+grid.alpha: 0.8
+xtick.color: 414447
+ytick.color: 414447
+xtick.major.width: 0.65
+ytick.major.width: 0.65
+font.family: Inter
+font.size: 9
+axes.labelsize: 9
+axes.titlesize: 10
+axes.titleweight: bold
+xtick.labelsize: 8.5
+ytick.labelsize: 8.5
+legend.fontsize: 8.5
+legend.frameon: False
+lines.linewidth: 1.15
+lines.markersize: 4.5
+axes.prop_cycle: cycler('color', ['8566B0', '398879', '5079AC', 'A67428', '414447'])
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+savefig.transparent: False
