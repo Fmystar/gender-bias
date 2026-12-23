@@ -21,7 +21,7 @@
 \setmathfont{latinmodern-math.otf}
 \RequirePackage[english]{babel}
 \RequirePackage[a4paper,margin=19mm,top=21mm,bottom=19mm,headheight=20pt,headsep=6mm]{geometry}
-\RequirePackage{microtype,booktabs,array,graphicx,float,caption,fancyhdr,titlesec,etoolbox,siunitx,tabularx,balance}
+\RequirePackage{microtype,booktabs,array,graphicx,float,caption,fancyhdr,titlesec,etoolbox,siunitx,tabularx,placeins,flushend}
 \RequirePackage[table]{xcolor}
 \RequirePackage{xurl}
 \RequirePackage[hidelinks,unicode]{hyperref}
@@ -44,6 +44,9 @@
 \setlength{\emergencystretch}{1.5em}
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
 \raggedbottom
+\renewcommand{\dbltopfraction}{.9}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\textfraction}{.08}
 \renewcommand{\arraystretch}{1.12}
 \setlength{\tabcolsep}{4pt}
 \sisetup{group-digits=false,table-number-alignment=center,output-decimal-marker={.}}
@@ -56,7 +59,7 @@
 \newcommand{\MeisterTableFont}{\fontsize{9}{11}\selectfont}
 \newcommand{\MeisterCode}[1]{\texttt{#1}}
 \newcommand{\MeisterLogo}[1]{\includegraphics[width=#1]{\MeisterRoot/assets/meister-logo-horizontal.pdf}}
-\newcommand{\MeisterBalance}{\if@twocolumn\balance\fi}
+\newcommand{\MeisterBalance}{}% automatic final-page balancing by flushend
 \AtBeginEnvironment{thebibliography}{\fontsize{9}{11.4}\selectfont\setlength{\parskip}{0pt}\setlength{\itemsep}{2pt}\urlstyle{same}}
 \ExplSyntaxOn
 \tl_new:N \g_meister_title_tl
