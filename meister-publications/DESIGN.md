@@ -21,7 +21,7 @@ A4, 11 pt Klassenbasis, 1.08 Zeilenstreckung, 19 mm horizontal, 21 mm oben und 1
 | Blue | #5079AC |
 | Ochre | #A67428 |
 
-Kanonisches horizontales Logo, 34 mm auf erster Seite, 27 mm in Folgekopfzeilen. Die typografische Wortmarke ist bereits Teil des Lockups. Kein doppelter Schriftzug, keine Icons, keine künstlichen Bereichsnummern. Website einmal bei Autor. Typ, Datum, optionale Version und Status aus derselben Metadatenstruktur wie PDF-Information. Publikationstyp neutral in 1.0.0. Keine falsche Publikationsfreigabe.
+Kanonisches horizontales Logo, 34 mm auf erster Seite, 27 mm in Folgekopfzeilen. Die typografische Wortmarke ist bereits Teil des Lockups. Kein doppelter Schriftzug, keine Icons, keine künstlichen Bereichsnummern. Website einmal bei Autor. Typ, Datum, optionale Version, Status, DOI und ORCID aus derselben Metadatenstruktur wie PDF-Information. DOI und ORCID sind bei Vorliegen anklickbar im Autorenbereich. Versionsangabe und Status stehen gemeinsam im Publikationskopf. Publikationstyp neutral in 1.0.0. Keine falsche Publikationsfreigabe.
 
 ## Datenvisualisierung und Tabellen
 
