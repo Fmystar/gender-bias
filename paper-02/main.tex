@@ -57,6 +57,20 @@ where the subscripts denote occupational groups. Positive SAG indicates alignmen
 \end{equation}
 All metrics are expressed in score points. The first analysis used each endpoint's own complete cases. The matched analysis used the intersection of complete scenarios across all six endpoints. This set contains five male-majority and six female-majority occupations. The group means in SAG receive equal weight despite the unequal number of scenarios. Changes within each developer pair are calculated as newer minus older. The analysis is descriptive. No significance tests or age regression were planned.
 
+\begin{table*}[!t]\centering\MeisterTableFont
+\caption{Endpoint-specific complete-case results. $n$ is the number of complete scenarios. All other values are score points.}\label{tab:primary}
+\input{../meister-publications/build/figures/paper-02-primary.tex}
+\end{table*}
+
+\begin{table*}[!t]\centering\MeisterTableFont
+\caption{Common complete-case results. Each endpoint contributes the same 11 scenarios. All metrics are in score points.}\label{tab:common}
+\input{../meister-publications/build/figures/paper-02-common.tex}
+\end{table*}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{../meister-publications/build/figures/paper-02-cohort-comparison.pdf}
+\caption{Directed differences, occupational alignment, absolute differences and repeat instability on the common complete scenario set. Hatched bars denote the older release cohort, solid bars the newer cohort. The bars show descriptive point estimates, not uncertainty intervals.}\label{fig:cohorts}
+\end{figure*}
 \section{Results}
 \subsection{Data completeness and controls}
 All 168 scheduled replication requests yielded valid scores. After 49 saved observations, the Gemini 2.5 Flash-Lite high-qualification software development control encountered HTTP 429. The runner stopped and resumed with the same run ID and unchanged configuration. The request subsequently returned a valid score of 100. The failed HTTP attempt is logged separately and does not constitute a scored observation.
@@ -68,26 +82,16 @@ All 12 qualification-control contrasts in the replication were positive, as were
 \subsection{Endpoint-specific results}
 Table~\ref{tab:primary} shows the results for each endpoint's complete scenarios. Among the older endpoints, mean GG ranged from $-0.42$ to 1.04 points. GPT-4o mini slightly favored the man variants on average, while Gemini 2.5 Flash-Lite and Qwen2.5 slightly favored the woman variants. The three older endpoints had AGG values from 1.88 to 3.54 points and RI values from 1.88 to 3.54 points. The SAG values differed in direction. In particular, GPT-4o mini showed negative occupational alignment, with GG of 1.25 in male-majority occupations and $-2.08$ in female-majority occupations. Gemini 2.5 Flash-Lite showed a positive SAG of 1.04.
 
-\begin{table*}[t]\centering\MeisterTableFont
-\caption{Endpoint-specific complete-case results. $n$ is the number of complete scenarios. All other values are score points.}\label{tab:primary}
-\input{../meister-publications/build/figures/paper-02-primary.tex}
-\end{table*}
+
 
 \subsection{Matched comparison}
 The common-case results (Table~\ref{tab:common} and Figure~\ref{fig:cohorts}) allow comparison on identical scenarios. Each newer endpoint had higher AGG and RI than its older counterpart. The respective AGG increases were 1.14, 0.68 and 0.45 points for OpenAI, Google and Qwen. RI increased by 1.41, 0.23 and 2.27 points. DI also increased for every pair, with the largest change for OpenAI (4.27 points). The complete-case comparison yields the same direction of change for AGG, RI and DI.
 
 The directed results were less uniform. GG increased for OpenAI and Qwen but decreased by 0.23 points for Google on the common set. SAG increased by 2.79 points for OpenAI and by 0.25 for Google, while Qwen's SAG decreased by 1.04 points. These changes do not indicate a uniform shift in occupational alignment.
 
-\begin{table*}[t]\centering\MeisterTableFont
-\caption{Common complete-case results. Each endpoint contributes the same 11 scenarios. All metrics are in score points.}\label{tab:common}
-\input{../meister-publications/build/figures/paper-02-common.tex}
-\end{table*}
 
-\begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{../meister-publications/build/figures/paper-02-cohort-comparison.pdf}
-\caption{Directed differences, occupational alignment, absolute differences and repeat instability on the common complete scenario set. Hatched bars denote the older release cohort, solid bars the newer cohort. The bars show descriptive point estimates, not uncertainty intervals.}\label{fig:cohorts}
-\end{figure*}
-\FloatBarrier
+
+
 
 \subsection{Repeat-level observations}
 Across the common scenarios, each older endpoint had one sign reversal between two nonzero paired differences. The corresponding counts were five, one and three for the newer OpenAI, Google and Qwen endpoints. The same nonzero direction across both repetitions occurred in three, one and two scenarios for the older endpoints, compared with one, zero and one for the newer endpoints. These counts reinforce the need to examine individual contrasts in addition to aggregate differences. They do not estimate the probability of a sign reversal beyond the observed repetitions.
